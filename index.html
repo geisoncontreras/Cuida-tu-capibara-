@@ -5,26 +5,32 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v224';
+window.CAPI_VER = 'v225';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
 (function () {
   var K = window.CAPI_HDK = 2;
+  // v225: el lienzo principal (#game) dibuja a 3x en pantallas grandes (más nitidez a pantalla completa); los demás siguen a 2x
+  var kgSave = null; try { kgSave = localStorage.getItem('capi-kg'); } catch (e) {}
+  var KG = window.CAPI_HDKG = kgSave === '2' ? 2 : (Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 1300) ? 3 : 2;
   var HDIMG = window.CAPI_HDIMG || {};   // 'img/x.png' -> escala del archivo HD en img/hd/
   var ST = new WeakMap(), HK = new WeakMap(); function st(c) { var o = ST.get(c); if (!o) { o = {}; ST.set(c, o); } return o; }
   var CP = HTMLCanvasElement.prototype, XP = CanvasRenderingContext2D.prototype, IP = HTMLImageElement.prototype;
   var dW = Object.getOwnPropertyDescriptor(CP, 'width'), dH = Object.getOwnPropertyDescriptor(CP, 'height');
-  function lw(c) { var o = st(c); if (o.w === undefined) { o.w = dW.get.call(c); o.h = dH.get.call(c); dW.set.call(c, o.w * K); dH.set.call(c, o.h * K); } return o; }
+  function lw(c) { var o = st(c); if (o.w === undefined) { o.k = c.id === 'game' ? KG : K; o.w = dW.get.call(c); o.h = dH.get.call(c); dW.set.call(c, o.w * o.k); dH.set.call(c, o.h * o.k); } return o; }
+  // si el celular no alcanza a mover el lienzo a 3x con fluidez, vuelve a 2x (y lo recuerda)
+  window.CAPI_bajarK = function (c) { var o = lw(c); if (o.k === K) return; o.k = KG = window.CAPI_HDKG = K; dW.set.call(c, o.w * K); dH.set.call(c, o.h * K); reT(c); try { localStorage.setItem('capi-kg', '2'); } catch (e) {} };
+  function ck(x) { var c = x && x.canvas; return (c && c instanceof HTMLCanvasElement && st(c).k) || K; }
   function reT(c) { var x = st(c).x; if (x) { x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; } }
-  Object.defineProperty(CP, 'width', { configurable: true, get: function () { return lw(this).w; }, set: function (v) { var o = lw(this); o.w = Math.max(0, Math.floor(v)) || 0; dW.set.call(this, o.w * K); reT(this); } });
-  Object.defineProperty(CP, 'height', { configurable: true, get: function () { return lw(this).h; }, set: function (v) { var o = lw(this); o.h = Math.max(0, Math.floor(v)) || 0; dH.set.call(this, o.h * K); reT(this); } });
+  Object.defineProperty(CP, 'width', { configurable: true, get: function () { return lw(this).w; }, set: function (v) { var o = lw(this); o.w = Math.max(0, Math.floor(v)) || 0; dW.set.call(this, o.w * o.k); reT(this); } });
+  Object.defineProperty(CP, 'height', { configurable: true, get: function () { return lw(this).h; }, set: function (v) { var o = lw(this); o.h = Math.max(0, Math.floor(v)) || 0; dH.set.call(this, o.h * o.k); reT(this); } });
   var gc = CP.getContext;
   CP.getContext = function (t, o) { lw(this); var x = gc.call(this, t, o); var o = st(this); if (t === '2d' && x && !o.x) { o.x = x; reT(this); } return x; };
   // la escala K va siempre debajo de la transformación que pida el juego
   var sT = XP.setTransform, tr = XP.transform;
-  XP.setTransform = function (a, b, c, d, e, f) { if (typeof a === 'object') return sT.call(this, a); return sT.call(this, a * K, b * K, c * K, d * K, e * K, f * K); };
-  XP.resetTransform = function () { sT.call(this, K, 0, 0, K, 0, 0); };
+  XP.setTransform = function (a, b, c, d, e, f) { if (typeof a === 'object') return sT.call(this, a); var K = ck(this); return sT.call(this, a * K, b * K, c * K, d * K, e * K, f * K); };
+  XP.resetTransform = function () { var K = ck(this); sT.call(this, K, 0, 0, K, 0, 0); };
   var gt = XP.getTransform;
   // imágenes HD: el juego ve su tamaño normal, el archivo tiene más pixeles
   var dIW = Object.getOwnPropertyDescriptor(IP, 'width'), dIH = Object.getOwnPropertyDescriptor(IP, 'height'), dNW = Object.getOwnPropertyDescriptor(IP, 'naturalWidth'), dNH = Object.getOwnPropertyDescriptor(IP, 'naturalHeight'), dSrc = Object.getOwnPropertyDescriptor(IP, 'src');
@@ -36,7 +42,7 @@ window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/
   Object.defineProperty(IP, 'src', { configurable: true, get: function () { return dSrc.get.call(this); }, set: function (v) {
     var s = String(v), k = HDIMG[s.split('?')[0]]; if (k && !window.CAPI_SINHD) { HK.set(this, k); s = s.replace(/^img\//, 'img/hd/'); } else HK.delete(this);
     dSrc.set.call(this, s); } });
-  function sk(s) { return s instanceof HTMLCanvasElement ? K : HK.get(s) || 1; }
+  function sk(s) { return s instanceof HTMLCanvasElement ? (lw(s).k || K) : HK.get(s) || 1; }
   var dI = XP.drawImage;
   XP.drawImage = function (s, a, b, c, d, e, f, g, h) {
     var n = arguments.length, k = sk(s);
@@ -47,7 +53,7 @@ window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/
   // leer y escribir pixeles: el juego trabaja en su tamaño normal (se toma 1 de cada K pixeles)
   var gI = XP.getImageData, pI = XP.putImageData;
   XP.getImageData = function (x, y, w, h) {
-    var R = gI.call(this, Math.round(x * K), Math.round(y * K), w * K, h * K), out = new ImageData(w, h), s = R.data, d = out.data, RW = w * K, o = K >> 1;
+    var K = ck(this), R = gI.call(this, Math.round(x * K), Math.round(y * K), w * K, h * K), out = new ImageData(w, h), s = R.data, d = out.data, RW = w * K, o = K >> 1;
     // cada pixel = el promedio del bloque KxK (como si el dibujo se hubiera achicado); si en el bloque hay verde de hoja, gana la hoja
     for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) {
       var r = 0, gg = 0, bb = 0, n = 0, am = 0, lf = -1;
@@ -61,7 +67,7 @@ window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/
     return out;
   };
   XP.putImageData = function (im, x, y, dx, dy, dw, dh) {
-    var w = im.width, h = im.height, big = new ImageData(w * K, h * K), s = im.data, d = big.data, RW = w * K;
+    var K = ck(this), w = im.width, h = im.height, big = new ImageData(w * K, h * K), s = im.data, d = big.data, RW = w * K;
     for (var j = 0; j < h * K; j++) { var sj = (j / K | 0) * w; for (var i = 0; i < RW; i++) { var p = (sj + (i / K | 0)) * 4, q = (j * RW + i) * 4; d[q] = s[p]; d[q + 1] = s[p + 1]; d[q + 2] = s[p + 2]; d[q + 3] = s[p + 3]; } }
     if (arguments.length > 3) return pI.call(this, big, Math.round(x * K), Math.round(y * K), dx * K, dy * K, dw * K, dh * K);
     return pI.call(this, big, Math.round(x * K), Math.round(y * K));
@@ -245,8 +251,11 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   main > header, main > section, main > p.note, .hint { display: none !important; }
   .fullBtn { display: block; margin: 12px auto 0; font: 700 15px var(--display); color: var(--ink); background: #ffd23f; border: 3px solid var(--ink); border-radius: 99px; padding: 8px 18px; cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
   /* pantalla completa: el juego se agranda lo más posible manteniendo su forma, con fondo oscuro alrededor */
-  .fullBack { display: none; position: fixed; inset: 0; background: #1b1530; z-index: 999; }
+  .fullBack { display: none; position: fixed; inset: 0; background: #1b1530; z-index: 998; }
   body.isFull { overflow: hidden; }
+  /* v225: a pantalla completa, los lados que sobran se llenan con el mismo juego agrandado y difuminado (sin franjas negras) */
+  #fullBg { display: none; }
+  body.isFull #fullBg { display: block; position: fixed; inset: -6%; width: 112%; height: 112%; z-index: 999; pointer-events: none; image-rendering: auto !important; }
   body.isFull .fullBack { display: block; }
   .screen.full { position: fixed; z-index: 1000; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100dvh * 5 / 3)); border: 0; border-radius: 0; }
   .exitFull { display: none; position: absolute; left: 10%; bottom: 3%; font: 700 max(8px, 1.8cqw) var(--display); color: var(--ink); background: #fff; border: max(2px, .35cqw) solid var(--ink); border-radius: 99px; padding: .5cqw 1.4cqw; cursor: pointer; box-shadow: 0 .35cqw 0 var(--ink); z-index: 2; }
@@ -309,6 +318,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   </header>
 
   <div class="console">
+    <canvas id="fullBg" width="16" height="9" aria-hidden="true"></canvas>
     <div class="screen" id="screen"><canvas id="game" width="400" height="240"></canvas><span class="verTag" id="verTag"></span><button class="exitFull" id="exitFull">✕ Salir</button><button class="soundBtn" id="sound">🔊</button><p class="bubble" id="bubble" hidden></p>
       <div class="hud" id="hud" hidden><span id="hm">0 m</span><span id="ht">0.0 s</span><span id="hv">Saltos 0/9</span><span id="hc">Choques 0/3</span></div>
       <div class="results" id="results" hidden>
@@ -1222,7 +1232,7 @@ function resetRace() {
   lanes.forEach(l => Object.assign(l, { dist: 0, speed: 0, x: X0, ground: l.top + 34, jy: 0, vy: 0, state: 'run', timer: 0, dust: [], stumble: 0, fin: null, lost: false, clean: 0, knocks: 0,
     hurdles: HURDLES_M.map((m, i) => MUD[i] ? { w: m * PXM + FOOT, down: 0, mud: 1, wd: MW, clr: 3 } : { w: m * PXM + FOOT, down: 0, wd: 14, clr: HH - 2 }) }));
   // v224: tropiezo fortuito de Luna solo en etapas altas: joven 30 %, adolescente 45 % de las carreras (bebé y niño nunca)
-  lanes[0].lag = 0; lanes[0].tripPlan = Math.random() < ({ joven: .3, adolescente: .45 }[OUTFIT.stage] || 0);
+  lanes[0].lag = 0; lanes[0].offS = 0; lanes[0].tripPlan = Math.random() < ({ joven: .3, adolescente: .45 }[OUTFIT.stage] || 0);
 }
 lanes.forEach(l => { l.ground = l.top + 34; l.x = X0; l.dust = []; l.hurdles = []; l.speed = 0; l.jy = 0; l.state = 'run'; });
 let demoAuto = true, results = false;
@@ -1276,7 +1286,9 @@ function update(dt) {
       const prog = C.dist / END, w = Math.max(0, Math.min(1, (prog - .85) / .1)), eK = raceEffK();
       // v224 (Geison): con 2 choques Luna va claramente adelante toda la carrera; si Luna tropieza, se queda atrás un rato
       Lu.lag = Math.max(0, (Lu.lag || 0) - dt * 1.2);
-      const goal = eK === 0 ? -.8 : eK === 1 ? 0 : 1.5, mid = eK >= 2 ? 3.2 + Math.sin(r * .7) * .5 : Math.sin(r * .5) * 1.1, off = mid * (1 - w) + goal * w - Lu.lag * 2;
+      let offT; const goal = eK === 0 ? -.8 : eK === 1 ? 0 : 1.5, mid = eK >= 2 ? 3.2 + Math.sin(r * .7) * .5 : Math.sin(r * .5) * 1.1; offT = mid * (1 - w) + goal * w - Lu.lag * 2;
+      // v225 (Geison): Luna toma la delantera de a poco (máx. ~0,7 m por segundo), no de golpe
+      Lu.offS = (Lu.offS || 0) + Math.max(-1.6 * dt, Math.min(.7 * dt, offT - (Lu.offS || 0))); const off = Lu.offS;
       const before = Lu.dist, target = Math.max(0, C.dist + C.speed / 8 + off * PXM);
       Lu.dist += (target - Lu.dist) * Math.min(1, dt * 8); Lu.speed = Lu.speed * .9 + .1 * Math.max(0, (Lu.dist - before) / dt);
       if (Lu.dist >= END && raceEffK() !== 1) Lu.fin = r;
@@ -2132,8 +2144,11 @@ function draw() {
   runScene();
 }
 
-function loop(ts) { let dt = Math.min(.1, (ts - (last || ts)) / 1000); last = ts; while (dt > 0) { const st = Math.min(dt, 1 / 120); update(st); dt -= st; } draw(); requestAnimationFrame(loop); }
+function loop(ts) { let dt = Math.min(.1, (ts - (last || ts)) / 1000); last = ts; while (dt > 0) { const st = Math.min(dt, 1 / 120); update(st); dt -= st; } draw(); fullBgTick(); fpsCheck(ts); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
+// v225: mide la fluidez los primeros segundos; si va lento a 3x, baja a 2x para que el juego no se trabe
+function fpsCheck(ts) { const F = fpsCheck; if (F.done || window.CAPI_HDKG !== 3 || document.hidden) return; if (!F.s) F.s = ts; if (ts - F.s < 3000) return; F.n = (F.n || 0) + 1; if (!F.t0) { F.t0 = ts; F.n = 0; return; } const el = ts - F.t0; if (el < 4000) return; if (F.n / el * 1000 < 40) CAPI_bajarK($('game')); F.done = true; }
+function fullBgTick() { if (!document.body.classList.contains('isFull') || (fullBgTick.n = (fullBgTick.n || 0) + 1) % 3) return; const c = fullBgTick.c || (fullBgTick.c = $('fullBg').getContext('2d')); c.imageSmoothingEnabled = true; c.drawImage($('game'), 0, 0, 16, 9); c.fillStyle = 'rgba(20,14,30,.28)'; c.fillRect(0, 0, 16, 9); }
 
 // comparación y tira de cuadros
 for (const idc of ['pc', 'pl']) { const c = document.getElementById(idc); c.width = SW; c.height = SH; }
