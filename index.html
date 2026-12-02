@@ -5,9 +5,9 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v211';
+window.CAPI_VER = 'v212';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
-window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 2, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
+window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
 (function () {
   var K = window.CAPI_HDK = 2;
@@ -74,6 +74,8 @@ window.addEventListener('unhandledrejection',function(e){show('promesa: '+(e.rea
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&family=Press+Start+2P&display=swap">
 <style>
+/* v212 (Geison 2/12): la versión del juego, chiquita en el rincón de abajo a la derecha (no tapa nada ni se puede tocar) */
+.verTag { position: absolute; right: .8%; bottom: .6%; z-index: 50; pointer-events: none; font: bold max(8px, 1.5cqw)/1 sans-serif; color: #fff; opacity: .75; text-shadow: 0 0 2px #000, 0 0 2px #000; }
 /* v211 (Geison 2/12): al tocar la pantalla no se pinta nada de azul (resaltado de toque ni selección de texto) */
 *, *::before, *::after { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 *:focus { outline: none; }
@@ -307,7 +309,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   </header>
 
   <div class="console">
-    <div class="screen" id="screen"><canvas id="game" width="400" height="240"></canvas><button class="exitFull" id="exitFull">✕ Salir</button><button class="soundBtn" id="sound">🔊</button><p class="bubble" id="bubble" hidden></p>
+    <div class="screen" id="screen"><canvas id="game" width="400" height="240"></canvas><span class="verTag" id="verTag"></span><button class="exitFull" id="exitFull">✕ Salir</button><button class="soundBtn" id="sound">🔊</button><p class="bubble" id="bubble" hidden></p>
       <div class="hud" id="hud" hidden><span id="hm">0 m</span><span id="ht">0.0 s</span><span id="hv">Saltos 0/9</span><span id="hc">Choques 0/3</span></div>
       <div class="results" id="results" hidden>
         <img class="rface" id="rface" alt="" width="80" height="80">
@@ -6400,7 +6402,7 @@ function fede2(k) {
   return fede2.c[k] = c;
 }
 // Tito caminando por el tronco hacia la cámara (láminas de Geison): ciclo de pasos y brazos abiertos cuando el viento lo tambalea
-var TITO2 = { m: {"tito-a1": [0, 0, 41, 64], "tito-a2": [42, 0, 50, 64], "tito-a3": [93, 0, 44, 64], "tito-a5": [138, 0, 57, 64], "tito-a6": [196, 0, 47, 64], "tito-a7": [244, 0, 48, 64], "tito-a9": [293, 0, 47, 64], "tito-a10": [341, 0, 44, 64], "tito-a12": [386, 0, 45, 64], "tito-b2": [432, 0, 55, 64], "tito-b3": [488, 0, 58, 64]}, img: new Image(), ok: false };
+var TITO2 = { m: {"tito-a1": [0, 0, 39, 64], "tito-a2": [40, 0, 50, 64], "tito-a3": [91, 0, 45, 64], "tito-a5": [137, 0, 53, 64], "tito-a6": [191, 0, 46, 64], "tito-a7": [238, 0, 47, 64], "tito-a9": [286, 0, 47, 64], "tito-a10": [334, 0, 42, 64], "tito-a12": [377, 0, 43, 64], "tito-b2": [421, 0, 54, 64], "tito-b3": [476, 0, 58, 64]}, img: new Image(), ok: false };
 TITO2.img.src = 'img/a35.png';
 TITO2.img.onload = () => { TITO2.ok = true; };
 const TITO_PASO = ['a6', 'a3', 'a12', 'a9', 'a7', 'a10'], TITO_TAMB = ['a5', 'b2', 'b3', 'a2'];
@@ -9191,4 +9193,4 @@ document.addEventListener('pointerdown', async function pedirFull() {
 goHome();
 </script>
 <div style="position:fixed;right:6px;bottom:4px;font:10px monospace;color:#7d6650;opacity:.7;pointer-events:none" id="verTag"></div><script>document.getElementById('verTag').textContent = window.CAPI_VER || '';</script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
+<script>try { document.getElementById('verTag').textContent = window.CAPI_VER || ''; } catch (e) {}</script><script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
