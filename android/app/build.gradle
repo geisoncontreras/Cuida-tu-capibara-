@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+def code = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+android {
+    namespace 'com.geison.capi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.geison.capi'
+        minSdk 24
+        targetSdk 35
+        versionCode code
+        versionName "1.${code}"
+    }
+    signingConfigs {
+        capi {
+            storeFile file('../capi.keystore')
+            storePassword 'capimascota'
+            keyAlias 'capi'
+            keyPassword 'capimascota'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.capi }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
