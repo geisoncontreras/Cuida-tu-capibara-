@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v223';
+window.CAPI_VER = 'v224';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -1221,6 +1221,8 @@ function resetRace() {
   setupRace(); race = 0; results = false; $('results').hidden = true;
   lanes.forEach(l => Object.assign(l, { dist: 0, speed: 0, x: X0, ground: l.top + 34, jy: 0, vy: 0, state: 'run', timer: 0, dust: [], stumble: 0, fin: null, lost: false, clean: 0, knocks: 0,
     hurdles: HURDLES_M.map((m, i) => MUD[i] ? { w: m * PXM + FOOT, down: 0, mud: 1, wd: MW, clr: 3 } : { w: m * PXM + FOOT, down: 0, wd: 14, clr: HH - 2 }) }));
+  // v224: tropiezo fortuito de Luna solo en etapas altas: joven 30 %, adolescente 45 % de las carreras (bebé y niño nunca)
+  lanes[0].lag = 0; lanes[0].tripPlan = Math.random() < ({ joven: .3, adolescente: .45 }[OUTFIT.stage] || 0);
 }
 lanes.forEach(l => { l.ground = l.top + 34; l.x = X0; l.dust = []; l.hurdles = []; l.speed = 0; l.jy = 0; l.state = 'run'; });
 let demoAuto = true, results = false;
@@ -1271,11 +1273,13 @@ function update(dt) {
     // Luna corre a la par de Capi (adelante o atrás por poco); el resultado lo deciden los choques:
     // 0 choques ganas, 1 empatas, 2 gana Luna, 3 pierdes
     if (l === Lu && C.lost === false && C.fin === null && Lu.fin === null && k >= 0) {
-      const prog = C.dist / END, w = Math.max(0, Math.min(1, (prog - .85) / .1));
-      const goal = C.knocks === 0 ? -.8 : C.knocks === 1 ? 0 : 1.5, off = Math.sin(r * .5) * 1.1 * (1 - w) + goal * w;
+      const prog = C.dist / END, w = Math.max(0, Math.min(1, (prog - .85) / .1)), eK = raceEffK();
+      // v224 (Geison): con 2 choques Luna va claramente adelante toda la carrera; si Luna tropieza, se queda atrás un rato
+      Lu.lag = Math.max(0, (Lu.lag || 0) - dt * 1.2);
+      const goal = eK === 0 ? -.8 : eK === 1 ? 0 : 1.5, mid = eK >= 2 ? 3.2 + Math.sin(r * .7) * .5 : Math.sin(r * .5) * 1.1, off = mid * (1 - w) + goal * w - Lu.lag * 2;
       const before = Lu.dist, target = Math.max(0, C.dist + C.speed / 8 + off * PXM);
       Lu.dist += (target - Lu.dist) * Math.min(1, dt * 8); Lu.speed = Lu.speed * .9 + .1 * Math.max(0, (Lu.dist - before) / dt);
-      if (Lu.dist >= END && C.knocks !== 1) Lu.fin = r;
+      if (Lu.dist >= END && raceEffK() !== 1) Lu.fin = r;
       continue;
     }
     // velocidad: aceleran 8 s; tropezar con una valla frena; después de la meta frenan hasta parar
@@ -1288,7 +1292,7 @@ function update(dt) {
     if (l.fin === null && l.dist >= END) {
       l.fin = r;
       // con 1 choque llegan juntos: empate
-      if (l === C && C.knocks === 1 && Lu.fin === null) Lu.fin = r;
+      if (l === C && raceEffK() === 1 && Lu.fin === null) Lu.fin = r;
     }
   }
   const camD = lanes[1].dist; cam = camD;
@@ -1298,6 +1302,8 @@ function update(dt) {
     // salto automático: Luna siempre; Capi solo hasta que toques la pantalla
     const auto = l.who === 'luna' || demoAuto;
     const next = l.hurdles.find(h => !h.down && h.x + h.wd / 2 > l.x + 32), d = next ? next.x + next.wd / 2 - (l.x + 32) : 1e9, lead = l.speed * (.07 + JV / G);
+    // v224: en etapas altas, a veces (al azar) Luna tropieza una vez cuando va ganando (Capi con 2 choques)
+    if (l.who === 'luna' && l.tripPlan && !l.knocks && lanes[1].knocks === 2 && lanes[1].lost === false && next && !next.j && !next.mud && d < lead + 3 && l.dist / (RACE_M * PXM) > .2 && l.dist / (RACE_M * PXM) < .8) { next.j = 1; next.trip = 1; }
     if (auto && k >= 0 && next && !next.j && d < lead + 3 && l.state === 'run') { next.j = 1; startJump(l); }
     for (const h of l.hurdles) {
       // pies bajo la barra: la valla se cae y tropieza; pies en el lodo: salpica y resbala
@@ -1308,6 +1314,7 @@ function update(dt) {
         if (l.knocks >= 3 && l.lost === false && l.fin === null) { l.lost = r; l.state = 'land'; l.timer = 1e9; puff(l, 10, 20); continue; }
         if (l.state === 'run') { l.state = 'land'; l.timer = .25; }
       }
+      if (l.who === 'luna' && h.trip && !h.down && h.x < l.x + 40) { h.down = .01; l.knocks = 1; l.stumble = .7; l.lag = 2.2; puff(l, 6, 12); SND.hit(); if (l.state === 'run') { l.state = 'land'; l.timer = .45; } }
       if (!h.down && !h.passed && h.x + h.wd < l.x + 22) { h.passed = 1; l.clean++; }
     }
     if (l.state === 'run') {
@@ -5550,7 +5557,7 @@ function menuCapi(dep) {
 }
 
 // ---------- Luna de los bocetos de Geison (pixel art): carrera de 6 poses y salto con anticipación, punto máximo y descenso ----------
-var LUNA = { m: {"correr-1": [0, 0, 52, 75], "correr-2": [53, 0, 44, 74], "correr-3": [98, 0, 47, 76], "correr-4": [146, 0, 50, 72], "correr-5": [197, 0, 43, 73], "correr-6": [241, 0, 51, 73], "salto-1": [293, 0, 52, 69], "salto-2": [346, 0, 48, 76], "salto-3": [395, 0, 54, 57], "salto-4": [450, 0, 47, 73], "salto-5": [498, 0, 49, 64], "pie": [548, 0, 84, 150]}, img: new Image(), ok: false };
+var LUNA = { m: {"correr-1": [0, 0, 52, 75], "correr-2": [53, 0, 44, 74], "correr-3": [98, 0, 47, 76], "correr-4": [146, 0, 50, 72], "correr-5": [197, 0, 43, 73], "correr-6": [241, 0, 51, 73], "salto-1": [293, 0, 52, 69], "salto-2": [346, 0, 48, 76], "salto-3": [395, 0, 54, 57], "salto-4": [450, 0, 47, 73], "salto-5": [498, 0, 49, 64], "pie": [548, 0, 86, 150]}, img: new Image(), ok: false };
 function lunaFrame(k, dy = 0, A = LUNA) {
   const [ax, ay, w, h] = A.m[k], c = document.createElement('canvas'); c.width = Math.max(72, w + 8); c.height = 96; c.hi = true; const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';   // v220: Luna estilo 3D (Pixar) de las hojas de Geison, sin pixelar
   x.drawImage(A.img, ax, ay, w, h, Math.round(c.width / 2 - w / 2), 89 - h + dy, w, h); return c;
@@ -5980,12 +5987,14 @@ function hud(r) {
   $('hc').textContent = '❌ ' + c.knocks + '/3';
 }
 // resultados: el tiempo va al ranking, las vallas limpias dan monedas
+// v224: choques que cuentan para el resultado: los de Capi menos el tropiezo de Luna (3 choques de Capi = pierdes igual)
+function raceEffK() { const C = lanes[1], L = lanes[0]; return Math.max(0, C.knocks - (L.knocks || 0)); }
 function showResults(c, l) {
   $('rcleanL').textContent = 'Saltos limpios'; $('rlunaL').textContent = 'Luna llegó en'; $('rweightL').hidden = $('rweight').hidden = true; $('rperfect').textContent = '¡Carrera perfecta!';
   SND.music(false);
   results = true;
   const lost = c.lost !== false;
-  const first = !lost && c.knocks === 0, tie = !lost && c.knocks === 1, perfect = !lost && c.clean === HURDLES_M.length;
+  const eK = raceEffK(), first = !lost && eK === 0, tie = !lost && eK === 1, perfect = !lost && c.clean === HURDLES_M.length;
   // si pierde solo se lleva las monedas de las vallas limpias, sin premio por lugar
   const coins = c.clean * 5 + (perfect ? 20 : 0) + (first ? 10 : tie ? 5 : 0);
   (lost ? SND.lose : first ? SND.win : tie ? SND.tie : SND.lose)();
@@ -5993,7 +6002,7 @@ function showResults(c, l) {
   $('rperfect').hidden = !perfect;
   $('rtimeL').textContent = lost ? 'Distancia' : 'Tiempo';
   $('rtime').textContent = lost ? Math.floor(c.dist / PXM) + ' m' : fmt(c.fin);
-  $('rclean').textContent = c.clean + ' de ' + HURDLES_M.length + (c.knocks ? ' (chocaste ' + c.knocks + ')' : '');
+  $('rclean').textContent = c.clean + ' de ' + HURDLES_M.length + (c.knocks ? ' (chocaste ' + c.knocks + ')' : '') + (l.knocks ? ' · Luna tropezó' : '');
   $('rluna').textContent = l.fin === null ? 'todavía corre' : fmt(l.fin);
   $('rcoins').textContent = '+' + coins; addCoins(coins, first);
   $('results').hidden = false; $('back').hidden = true;
