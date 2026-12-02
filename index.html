@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v225';
+window.CAPI_VER = 'v226';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -257,13 +257,16 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   #fullBg { display: none; }
   body.isFull #fullBg { display: block; position: fixed; inset: -6%; width: 112%; height: 112%; z-index: 999; pointer-events: none; image-rendering: auto !important; }
   body.isFull .fullBack { display: block; }
-  .screen.full { position: fixed; z-index: 1000; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(100vw, calc(100dvh * 5 / 3)); border: 0; border-radius: 0; }
+  .screen.full { position: fixed; z-index: 1000; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  /* v226 (Geison): a pantalla completa el juego llena toda la pantalla (se estira a lo ancho en celulares alargados) */
+  .screen.full #game { height: 100%; display: block; }
+  body.isFull #fullBg { display: none !important; }
   .exitFull { display: none; position: absolute; left: 10%; bottom: 3%; font: 700 max(8px, 1.8cqw) var(--display); color: var(--ink); background: #fff; border: max(2px, .35cqw) solid var(--ink); border-radius: 99px; padding: .5cqw 1.4cqw; cursor: pointer; box-shadow: 0 .35cqw 0 var(--ink); z-index: 2; }
   .screen.full .exitFull { display: none; }
   body.isFull .fullBtn { display: none; }
   #verTag { z-index: 1001; }
   /* v190: con el teléfono vertical el juego se gira y llena toda la pantalla (se juega con el teléfono de lado) */
-  @media (orientation: portrait) { .screen.full { width: min(100dvh, calc(100vw * 5 / 3)); transform: translate(-50%, -50%) rotate(90deg); } body.isFull .rotate { display: none; } }
+  @media (orientation: portrait) { .screen.full { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); } body.isFull .rotate { display: none; } }
   /* dentro de un minijuego, Volver al menú y Salir van arriba a la izquierda, lejos de los botones del juego */
   .screen.ingame .soundBtn { top: 2.5%; bottom: auto; }
   .screen.ingame .menuBtns { left: 1.5%; right: auto; top: 2.5%; bottom: auto; margin-left: max(26px, 6.5cqw); }
@@ -2147,8 +2150,8 @@ function draw() {
 function loop(ts) { let dt = Math.min(.1, (ts - (last || ts)) / 1000); last = ts; while (dt > 0) { const st = Math.min(dt, 1 / 120); update(st); dt -= st; } draw(); fullBgTick(); fpsCheck(ts); requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 // v225: mide la fluidez los primeros segundos; si va lento a 3x, baja a 2x para que el juego no se trabe
-function fpsCheck(ts) { const F = fpsCheck; if (F.done || window.CAPI_HDKG !== 3 || document.hidden) return; if (!F.s) F.s = ts; if (ts - F.s < 3000) return; F.n = (F.n || 0) + 1; if (!F.t0) { F.t0 = ts; F.n = 0; return; } const el = ts - F.t0; if (el < 4000) return; if (F.n / el * 1000 < 40) CAPI_bajarK($('game')); F.done = true; }
-function fullBgTick() { if (!document.body.classList.contains('isFull') || (fullBgTick.n = (fullBgTick.n || 0) + 1) % 3) return; const c = fullBgTick.c || (fullBgTick.c = $('fullBg').getContext('2d')); c.imageSmoothingEnabled = true; c.drawImage($('game'), 0, 0, 16, 9); c.fillStyle = 'rgba(20,14,30,.28)'; c.fillRect(0, 0, 16, 9); }
+function fpsCheck(ts) { const F = fpsCheck; if (F.done || window.CAPI_HDKG !== 3 || document.hidden) return; if (!F.s) F.s = ts; if (ts - F.s < 3000) return; F.n = (F.n || 0) + 1; if (!F.t0) { F.t0 = ts; F.n = 0; return; } const el = ts - F.t0; if (el < 5000) return; if (F.n / el * 1000 < 50) CAPI_bajarK($('game')); F.done = true; }
+function fullBgTick() { if (true || (fullBgTick.n = (fullBgTick.n || 0) + 1) % 3) return; const c = fullBgTick.c || (fullBgTick.c = $('fullBg').getContext('2d')); c.imageSmoothingEnabled = true; c.drawImage($('game'), 0, 0, 16, 9); c.fillStyle = 'rgba(20,14,30,.28)'; c.fillRect(0, 0, 16, 9); }
 
 // comparación y tira de cuadros
 for (const idc of ['pc', 'pl']) { const c = document.getElementById(idc); c.width = SW; c.height = SH; }
