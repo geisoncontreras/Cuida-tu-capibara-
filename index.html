@@ -5,9 +5,9 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v212';
+window.CAPI_VER = 'v213';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
-window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
+window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
 (function () {
   var K = window.CAPI_HDK = 2;
@@ -5206,7 +5206,7 @@ function bebeFrame(k, o = {}, A = BEBE) {
   x.drawImage(A.img, ax, ay, w, h, X, Y, w, hh);
   c.hy = Y; c.hand = [X + Math.round(w * .72), Y + Math.round(hh * .72)]; c.bebe = true;
   const an = A.m['ancla-' + k]; if (an) { c.anchor = [X + an[0], Y + Math.round(an[1] * sy)]; c.mand = A; }
-  return A.sinMand ? sinMandarina(() => accFix(c)) : accFix(c);
+  return A.sinMand ? sinMandarina(() => accFix(c)) : accFix(c, A.noAdd ? { noAdd: true } : {});
 }
 // cuerda: jalar (brazos recogidos, talones adelante) y soltar (brazos estirados); la mano es donde parte la cuerda
 function tugFrames(A) {
@@ -5597,6 +5597,10 @@ function steady(list, W = 96, keepY = .35) {
 var BEBE4 = { m: {"ancla-estudio-1": [47, 1], "ancla-estudio-2": [58, 1], "ancla-estudio-3": [59, 1], "ancla-estudio-4": [59, 1], "ancla-estudio-5": [49, 2], "ancla-estudio-6": [61, 1], "ancla-estudio-7": [55, 1], "ancla-estudio-8": [54, 1], "ancla-brinco-1": [56, 1], "ancla-brinco-2": [52, 1], "ancla-brinco-3": [39, 1], "ancla-brinco-4": [40, 1], "ancla-brinco-5": [47, 10], "ancla-brinco-6": [35, 4], "ancla-brinco-7": [42, 1], "estudio-1": [0, 0, 65, 46], "estudio-2": [66, 0, 79, 50], "estudio-3": [146, 0, 78, 52], "estudio-4": [225, 0, 81, 46], "estudio-5": [307, 0, 66, 47], "estudio-6": [374, 0, 81, 51], "estudio-7": [456, 0, 75, 47], "estudio-8": [532, 0, 76, 47], "brinco-1": [609, 0, 78, 46], "brinco-2": [688, 0, 76, 72], "brinco-3": [765, 0, 59, 56], "brinco-4": [825, 0, 59, 45], "brinco-5": [885, 0, 63, 48], "brinco-6": [949, 0, 52, 47], "brinco-7": [1002, 0, 63, 48], "mandarina": [1066, 0, 13, 17]}, img: new Image(), ok: false };
 BEBE4.img.onload = () => { BEBE4.ok = true; if (OUTFIT.stage === 'bebe' && typeof buildCapi === 'function') buildCapi(); };
 BEBE4.img.src = 'img/ropa-bebe4.png';
+// v213 (Geison 2/12): Capi bebé corriendo, lámina nueva de 16 cuadros (traje deportivo y mandarina), recortada de la lámina (rc/bcorre.py)
+var BEBE10 = { noAdd: true, m: {"corre-1": [0, 0, 54, 50], "corre-2": [55, 0, 57, 53], "corre-3": [113, 0, 64, 46], "corre-4": [178, 0, 56, 50], "corre-5": [235, 0, 58, 50], "corre-6": [294, 0, 57, 48], "corre-7": [352, 0, 60, 50], "corre-8": [413, 0, 59, 50], "corre-9": [473, 0, 65, 50], "corre-10": [539, 0, 63, 51], "corre-11": [603, 0, 67, 49], "corre-12": [671, 0, 68, 50], "corre-13": [740, 0, 61, 52], "corre-14": [802, 0, 54, 39], "corre-15": [857, 0, 64, 48], "corre-16": [922, 0, 61, 52]}, img: new Image(), ok: false };
+BEBE10.img.onload = () => { BEBE10.ok = true; if (OUTFIT.stage === 'bebe' && typeof buildCapi === 'function') buildCapi(); };
+BEBE10.img.src = 'img/bebe-corre.png';
 // ---------- Capi bebé: hoja de acciones (comer de frente, tira y afloja, pescar) ----------
 var BEBE5 = { m: {"mano-tira-1": [46, 25], "mano-tira-2": [47, 25], "mano-tira-3": [48, 29], "mano-tira-4": [45, 28], "mano-tira-5": [45, 26], "mano-tira-6": [41, 26], "mano-afloja-1": [40, 27], "mano-afloja-2": [45, 26], "mano-afloja-3": [53, 29], "mano-afloja-4": [39, 30], "mano-afloja-5": [46, 27], "mano-afloja-6": [40, 26], "punta-pesca-1": [67, 4], "punta-pesca-2": [67, 4], "punta-pesca-3": [67, 4], "punta-pesca-4": [64, 0], "punta-pesca-5": [60, 0], "punta-pesca-6": [43, 11], "comer-1": [0, 0, 88, 76], "ancla-comer-1": [42, 5], "comer-1-con": [89, 0, 88, 102], "comer-2": [178, 0, 87, 76], "ancla-comer-2": [43, 5], "comer-2-con": [266, 0, 87, 102], "comer-3": [354, 0, 87, 76], "ancla-comer-3": [43, 5], "comer-3-con": [442, 0, 87, 101], "comer-4": [530, 0, 87, 76], "ancla-comer-4": [42, 5], "comer-4-con": [618, 0, 87, 101], "comer-5": [706, 0, 87, 76], "ancla-comer-5": [42, 5], "comer-5-con": [794, 0, 87, 101], "comer-6": [882, 0, 87, 76], "ancla-comer-6": [43, 5], "comer-6-con": [970, 0, 87, 101], "tira-1": [1058, 0, 60, 41], "ancla-tira-1": [44, 2], "tira-2": [1119, 0, 60, 41], "ancla-tira-2": [44, 5], "tira-3": [1180, 0, 64, 48], "ancla-tira-3": [41, 4], "tira-4": [1245, 0, 59, 46], "ancla-tira-4": [41, 2], "tira-5": [1305, 0, 63, 43], "ancla-tira-5": [47, 5], "tira-6": [1369, 0, 58, 43], "ancla-tira-6": [41, 5], "afloja-1": [1428, 0, 59, 44], "ancla-afloja-1": [41, 4], "afloja-2": [1488, 0, 60, 42], "ancla-afloja-2": [41, 2], "afloja-3": [1549, 0, 65, 47], "ancla-afloja-3": [43, 4], "afloja-4": [1615, 0, 59, 49], "ancla-afloja-4": [39, 1], "afloja-5": [1675, 0, 65, 44], "ancla-afloja-5": [48, 2], "afloja-6": [1741, 0, 57, 42], "ancla-afloja-6": [38, 4], "pesca-1": [1799, 0, 68, 57], "ancla-pesca-1": [26, 3], "pesca-2": [1868, 0, 68, 57], "ancla-pesca-2": [26, 3], "pesca-3": [1937, 0, 68, 56], "ancla-pesca-3": [26, 3], "pesca-4": [2006, 0, 65, 58], "ancla-pesca-4": [25, 5], "pesca-5": [2072, 0, 61, 65], "ancla-pesca-5": [20, 10], "pesca-6": [2134, 0, 45, 56], "ancla-pesca-6": [25, 3], "mandarina": [2180, 0, 11, 13]}, img: new Image(), ok: false };
 BEBE5.img.onload = () => { BEBE5.ok = true; if (OUTFIT.stage === 'bebe' && typeof buildCapi === 'function') buildCapi(); };
@@ -5711,6 +5715,7 @@ function bebeRunOverride() {
   FR.capiAir = [g('brinco-2'), g('brinco-3', { dy: -4 }), g('brinco-4', { dy: -6 }), g('brinco-5')];
   FR.capiLand = g('brinco-6');
   FR.idle.capi = g('estudio-1');
+  if (window.BEBE10 && BEBE10.ok) { FR.capiRun = steady(Array.from({ length: 16 }, (_, i) => Object.assign(bebeFrame('corre-' + (i + 1), {}, BEBE10), { lam: i + 1 }))); FR.capiRun.rate = 2; }
 }
 
 // ---------- Accesorios sobre los sprites dibujados de las láminas (bebé, niño, caras, espalda) ----------
@@ -6405,7 +6410,7 @@ function fede2(k) {
 var TITO2 = { m: {"tito-a1": [0, 0, 39, 64], "tito-a2": [40, 0, 50, 64], "tito-a3": [91, 0, 45, 64], "tito-a5": [137, 0, 53, 64], "tito-a6": [191, 0, 46, 64], "tito-a7": [238, 0, 47, 64], "tito-a9": [286, 0, 47, 64], "tito-a10": [334, 0, 42, 64], "tito-a12": [377, 0, 43, 64], "tito-b2": [421, 0, 54, 64], "tito-b3": [476, 0, 58, 64]}, img: new Image(), ok: false };
 TITO2.img.src = 'img/a35.png';
 TITO2.img.onload = () => { TITO2.ok = true; };
-const TITO_PASO = ['a6', 'a3', 'a12', 'a9', 'a7', 'a10'], TITO_TAMB = ['a5', 'b2', 'b3', 'a2'];
+const TITO_PASO = ['a6', 'a3', 'a12', 'a9', 'a7', 'a10'], TITO_TAMB = ['b2', 'b3', 'a2']; // v213: sin 'a5' (en la lámina se le ve una sola pierna)
 function tito2(k) {
   tito2.c = tito2.c || {}; if (tito2.c[k]) return tito2.c[k];
   if (!TITO2.ok) return null;
