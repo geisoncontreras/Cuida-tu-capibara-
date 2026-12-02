@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v213';
+window.CAPI_VER = 'v214';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -5597,8 +5597,8 @@ function steady(list, W = 96, keepY = .35) {
 var BEBE4 = { m: {"ancla-estudio-1": [47, 1], "ancla-estudio-2": [58, 1], "ancla-estudio-3": [59, 1], "ancla-estudio-4": [59, 1], "ancla-estudio-5": [49, 2], "ancla-estudio-6": [61, 1], "ancla-estudio-7": [55, 1], "ancla-estudio-8": [54, 1], "ancla-brinco-1": [56, 1], "ancla-brinco-2": [52, 1], "ancla-brinco-3": [39, 1], "ancla-brinco-4": [40, 1], "ancla-brinco-5": [47, 10], "ancla-brinco-6": [35, 4], "ancla-brinco-7": [42, 1], "estudio-1": [0, 0, 65, 46], "estudio-2": [66, 0, 79, 50], "estudio-3": [146, 0, 78, 52], "estudio-4": [225, 0, 81, 46], "estudio-5": [307, 0, 66, 47], "estudio-6": [374, 0, 81, 51], "estudio-7": [456, 0, 75, 47], "estudio-8": [532, 0, 76, 47], "brinco-1": [609, 0, 78, 46], "brinco-2": [688, 0, 76, 72], "brinco-3": [765, 0, 59, 56], "brinco-4": [825, 0, 59, 45], "brinco-5": [885, 0, 63, 48], "brinco-6": [949, 0, 52, 47], "brinco-7": [1002, 0, 63, 48], "mandarina": [1066, 0, 13, 17]}, img: new Image(), ok: false };
 BEBE4.img.onload = () => { BEBE4.ok = true; if (OUTFIT.stage === 'bebe' && typeof buildCapi === 'function') buildCapi(); };
 BEBE4.img.src = 'img/ropa-bebe4.png';
-// v213 (Geison 2/12): Capi bebé corriendo, lámina nueva de 16 cuadros (traje deportivo y mandarina), recortada de la lámina (rc/bcorre.py)
-var BEBE10 = { noAdd: true, m: {"corre-1": [0, 0, 54, 50], "corre-2": [55, 0, 57, 53], "corre-3": [113, 0, 64, 46], "corre-4": [178, 0, 56, 50], "corre-5": [235, 0, 58, 50], "corre-6": [294, 0, 57, 48], "corre-7": [352, 0, 60, 50], "corre-8": [413, 0, 59, 50], "corre-9": [473, 0, 65, 50], "corre-10": [539, 0, 63, 51], "corre-11": [603, 0, 67, 49], "corre-12": [671, 0, 68, 50], "corre-13": [740, 0, 61, 52], "corre-14": [802, 0, 54, 39], "corre-15": [857, 0, 64, 48], "corre-16": [922, 0, 61, 52]}, img: new Image(), ok: false };
+// v214 (Geison 2/12): Capi bebé corriendo, lámina de fondo blanco (cuadros 1-8 y 13-20, rc/bcorre2.py); el 1 es la partida y el resto va ordenado por la zancada
+var BEBE10 = { noAdd: true, m: {"corre-1": [0, 0, 57, 51], "corre-2": [58, 0, 59, 53], "corre-3": [118, 0, 65, 45], "corre-4": [184, 0, 58, 49], "corre-5": [243, 0, 61, 49], "corre-6": [305, 0, 58, 48], "corre-7": [364, 0, 63, 51], "corre-8": [428, 0, 60, 51], "corre-13": [489, 0, 65, 51], "corre-14": [555, 0, 63, 49], "corre-15": [619, 0, 66, 49], "corre-16": [686, 0, 69, 51], "corre-17": [756, 0, 76, 43], "corre-18": [833, 0, 54, 50], "corre-19": [888, 0, 64, 50], "corre-20": [953, 0, 66, 55]}, img: new Image(), ok: false };
 BEBE10.img.onload = () => { BEBE10.ok = true; if (OUTFIT.stage === 'bebe' && typeof buildCapi === 'function') buildCapi(); };
 BEBE10.img.src = 'img/bebe-corre.png';
 // ---------- Capi bebé: hoja de acciones (comer de frente, tira y afloja, pescar) ----------
@@ -5715,7 +5715,9 @@ function bebeRunOverride() {
   FR.capiAir = [g('brinco-2'), g('brinco-3', { dy: -4 }), g('brinco-4', { dy: -6 }), g('brinco-5')];
   FR.capiLand = g('brinco-6');
   FR.idle.capi = g('estudio-1');
-  if (window.BEBE10 && BEBE10.ok) { FR.capiRun = steady(Array.from({ length: 16 }, (_, i) => Object.assign(bebeFrame('corre-' + (i + 1), {}, BEBE10), { lam: i + 1 }))); FR.capiRun.rate = 2; }
+  // orden por la zancada: patas de adelante estiradas → se recogen bajo el cuerpo (18) → se vuelven a estirar, cambiando de a poco en cada cuadro
+  if (window.BEBE10 && BEBE10.ok) { const ord = [17, 3, 13, 8, 5, 20, 19, 18, 6, 2, 7, 16, 4, 14, 15], all = steady([...ord, 1].map(i => Object.assign(bebeFrame('corre-' + i, {}, BEBE10), { lam: i })));
+    FR.capiRun = all.slice(0, ord.length); FR.capiRun.rate = 1.9; FR.idle.capi = all[ord.length]; }
 }
 
 // ---------- Accesorios sobre los sprites dibujados de las láminas (bebé, niño, caras, espalda) ----------
