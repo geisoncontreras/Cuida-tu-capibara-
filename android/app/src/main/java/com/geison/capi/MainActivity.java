@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);      // partidas guardadas (localStorage)
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);   // siempre pide la versión nueva; sin internet usa la copia del service worker
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
         web.setWebViewClient(new WebViewClient() {
@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        web.clearCache(true);
         if (b != null) web.restoreState(b); else web.loadUrl(URL);
         pantallaCompleta();
     }
