@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v215';
+window.CAPI_VER = 'v216';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -5715,9 +5715,12 @@ function bebeRunOverride() {
   FR.capiAir = [g('brinco-2'), g('brinco-3', { dy: -4 }), g('brinco-4', { dy: -6 }), g('brinco-5')];
   FR.capiLand = g('brinco-6');
   FR.idle.capi = g('estudio-1');
-  // orden por la zancada: patas de adelante estiradas → se recogen bajo el cuerpo (18) → se vuelven a estirar, cambiando de a poco en cada cuadro
-  if (window.BEBE10 && BEBE10.ok) { const ord = [17, 3, 13, 8, 5, 20, 19, 18, 6, 2, 7, 16, 14, 15], all = steady([...ord, 1].map(i => Object.assign(bebeFrame('corre-' + i, {}, BEBE10), { lam: i })));
-    FR.capiRun = all.slice(0, ord.length); FR.capiRun.rate = 1.8; FR.idle.capi = all[ord.length]; }
+  // v216 (Geison 2/12): galope de 8 poses con sus cuadros (recogido 18, empuje 2, en el aire 17, aterriza una mano 15, la otra 5, patas atrás por debajo 16, apoyan 19, casi recogido 6);
+  // en el aire el cuerpo sube unos píxeles (lift) para que se note el salto de cada tranco
+  if (window.BEBE10 && BEBE10.ok) { const ord = [18, 2, 17, 15, 5, 16, 19, 6], lift = [0, 2, 7, 5, 2, 1, 0, 0], all = steady([...ord, 1].map(i => Object.assign(bebeFrame('corre-' + i, {}, BEBE10), { lam: i })));
+    const up = (c, d) => { if (!d) return c; const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; const x = n.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, -d);
+      for (const k of Object.keys(c)) { const v = c[k]; n[k] = Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' ? [v[0], v[1] - d] : k === 'hy' ? v - d : v; } return n; };
+    FR.capiRun = ord.map((_, i) => up(all[i], lift[i])); FR.capiRun.rate = 1; FR.idle.capi = all[ord.length]; }
 }
 
 // ---------- Accesorios sobre los sprites dibujados de las láminas (bebé, niño, caras, espalda) ----------
