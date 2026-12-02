@@ -34,6 +34,10 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return false; }
+            @Override public void onPageFinished(WebView v, String url) {
+                // sin el recuadro azul al tocar
+                v.evaluateJavascript("(function(){var s=document.createElement('style');s.textContent='*{-webkit-tap-highlight-color:transparent!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}';document.head.appendChild(s);})()", null);
+            }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) {
                     v.loadDataWithBaseURL(null,
