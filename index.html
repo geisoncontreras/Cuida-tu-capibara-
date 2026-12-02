@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v216';
+window.CAPI_VER = 'v217';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -5721,6 +5721,8 @@ function bebeRunOverride() {
     const up = (c, d) => { if (!d) return c; const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; const x = n.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, -d);
       for (const k of Object.keys(c)) { const v = c[k]; n[k] = Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' ? [v[0], v[1] - d] : k === 'hy' ? v - d : v; } return n; };
     FR.capiRun = ord.map((_, i) => up(all[i], lift[i])); FR.capiRun.rate = 1; FR.idle.capi = all[ord.length]; }
+  // v217 (Geison 2/12): el salto también con su lámina: impulso (2), subida estirado (17), arriba (3), bajada (15) y aterriza recogido (18)
+  if (window.BEBE10 && BEBE10.ok) { const J = steady([2, 17, 3, 15, 18].map(i => Object.assign(bebeFrame('corre-' + i, {}, BEBE10), { lam: i }))); FR.capiAir = J.slice(0, 4); FR.capiLand = J[4]; }
 }
 
 // ---------- Accesorios sobre los sprites dibujados de las láminas (bebé, niño, caras, espalda) ----------
