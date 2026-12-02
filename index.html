@@ -5,7 +5,7 @@
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v222';
+window.CAPI_VER = 'v223';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
 window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
@@ -1676,13 +1676,15 @@ function drawMenu() {
     // con la ropa de la casa (bebé): sentado como en la casa, del porte del bebé acostado y en su mismo lugar
     else if (img.bebeSkin) { const k = .8; r = [Math.round(82 - img.width * k / 2), Math.round(217 + bob * 2 - img.height * k), Math.round(img.width * k), Math.round(img.height * k)]; }
     else if (img.capiHi) r = [Math.round(142 - img.width / 2), 226 - img.height + bob * 2, img.width, img.height];
+    // v223: Luna 3D de pie un poco más atrás (pies sobre los botones de abajo, que antes la tapaban)
+    else if (img === LUNAPIE && img.lunaPie) { const k = 132 / img.height; r = [210, 211 - img.height * k + (1 - bob) * 2, Math.round(img.width * k), Math.round(img.height * k)]; }
     else if (img.hi) r = [212, 226 - img.height + (1 - bob) * 2, img.width, img.height];
     // Goyo en pixel art viene en bloques de 2x2: a 1,5x quedan bloques parejos de 3 px
     else if (img.big) r = [196, 226 - img.height * 1.5 + (1 - bob) * 2, img.width * 1.5, img.height * 1.5];
     else r = [x, 222 - 2 * (BH - .2) * S + 6 + (x === 70 ? bob : 1 - bob) * 2, SW * 2, SH * 2];
     const [dx, dy, dw, dh] = r;
     // sombra suave bajo los pies (el bebé acostado, bajo la panza) y reflejo en la madera
-    if (!((img === FR.menuCapi || img === FR.menuCapiDep || img === FR.serv || img.bebeMenu || img.bebeSkin) && OUTFIT.stage === 'bebe')) mnShadow(dx + dw / 2, 224, Math.min(78, dw * .72));
+    if (!((img === FR.menuCapi || img === FR.menuCapiDep || img === FR.serv || img.bebeMenu || img.bebeSkin) && OUTFIT.stage === 'bebe')) mnShadow(dx + dw / 2, img.lunaPie ? dy + dh - 1 : 224, Math.min(78, dw * .72));
     else mnShadow(dx + dw / 2, dy + dh - 5, dw * .78);
     mnRef(img, dx, dy, dw, dh, x !== 70 && FLIP[GAME]);
     if (x === 70) mnBox = r;
@@ -5566,7 +5568,7 @@ function lunaOverride() {
     const lift = [0, 2, 1, 0, -3, -2], seq = [1, 2, 6, 5, 4, 3, 6, 5], bob = seq.map(n => { const c = six[n - 1], d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.hi = true; d.getContext('2d').drawImage(c, 0, lift[n - 1]); for (const k in c) if (!(k in d)) d[k] = c[k]; return d; });
     FR.lunaRun = bob; FR.idle.luna = six[1];
   }
-  if (LUNA.m.pie) { const [px, py, pw, ph] = LUNA.m.pie, c = document.createElement('canvas'); c.width = pw; c.height = ph; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(LUNA.img, px, py, pw, ph, 0, 0, pw, ph); c.complete = true; LUNAPIE = c; }
+  if (LUNA.m.pie) { const [px, py, pw, ph] = LUNA.m.pie, c = document.createElement('canvas'); c.width = pw; c.height = ph; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(LUNA.img, px, py, pw, ph, 0, 0, pw, ph); c.complete = true; c.lunaPie = true; LUNAPIE = c; }
 }
 // ciclo de carrera en 2 pies (lámina de 12 fases): 6 dibujos; cada uno sirve para una fase de la pierna izquierda (1-6)
 // y la de la pierna derecha que va debajo (7-12). Apoyo un poco más bajo, fases flotantes más arriba
