@@ -1,26 +1,29 @@
 <!doctype html><html><head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3c9fdc"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>*{-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none}</style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="capiCarga" style="position:fixed;inset:0;z-index:2147483647;background:#3c9fdc;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s"><img src="icono-192.png" style="width:120px;height:120px;border-radius:28px;box-shadow:0 6px 0 rgba(0,0,0,.2)"><div style="margin-top:18px;width:180px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden"><div id="capiBarra" style="width:5%;height:100%;background:#ffd63c;transition:width .2s"></div></div></div><script>(function(){var d=document.getElementById("capiCarga"),b=document.getElementById("capiBarra"),ok=false,t0=Date.now();function fin(){if(ok)return;ok=true;b.style.width="100%";setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove();},400);},500);}var iv=setInterval(function(){if(ok)return clearInterval(iv);var im=[].slice.call(document.images),n=performance.getEntriesByType("resource").filter(function(e){return e.name.indexOf("/img/")>=0}).length;b.style.width=Math.min(95,5+n*0.7)+"%";},200);addEventListener("load",function(){setTimeout(fin,300);});setTimeout(fin,25000);})();</script>
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>Capi pixel</title>
+<title>Capi pixel</title><meta name="claude:search" content="Juego de mascota virtual con un capibara llamado Capi que crece por etapas. Se cuida en una casa con varias habitaciones y se juega con amigos animales en minijuegos de carrera, nado, salto y más. Estilo dibujo 3D con personajes animados.">
 <script>
 // v206 (Geison 2/12): gafas de varios colores, se compran con monedas. o.gafas = false | 'sol' | 'rosa' | 'verde' | 'oro' (true = sol)
 function lenteC(k) { return ({ rosa: ['#ff5fae', '#c93c86', '#ffd0e8', '#ff8cc6'], verde: ['#2fae5a', '#1d7a3c', '#b4f5c8', '#5ad07a'], oro: ['#5a3a10', '#3a2408', '#ffe08a', '#8a6020', '#e0a820'] })[k] || ['#2a3f78', '#1c2a52', '#8fb4ff', '#4a6ab0']; }
-window.CAPI_VER = 'v227';
+window.CAPI_VER = 'v228';
 // v201: más calidad (Geison 27/11): el juego dibuja al doble de resolución y usa los dibujos HD de img/hd/
-window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/a14.png": 2, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 2, "img/a27.png": 4, "img/a28.png": 2, "img/a29.png": 2, "img/a30.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a33.png": 2, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 2, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 2, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 2, "img/bebe-neo-menu.png": 2, "img/neo-bebe9.png": 2, "img/neo-nino.png": 2, "img/nino-baile.png": 2, "img/nino-caras.png": 2, "img/nino-corre.png": 2, "img/nino-cuerda.png": 2, "img/nino-dep.png": 2, "img/nino-durmiendo.png": 2, "img/nino-juegos.png": 2, "img/nino-mango.png": 2, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 2, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 2, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 2, "img/trajes-nino.png": 2, "img/trajes2.png": 2};
+window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 3, "img/a14.png": 3, "img/a15.png": 2, "img/a16.png": 2, "img/a24.png": 2, "img/a25.png": 4, "img/a26.png": 3, "img/a27.png": 4, "img/a28.png": 3, "img/a29.png": 3, "img/a30.png": 3, "img/a31.png": 3, "img/a32.png": 3, "img/a33.png": 3, "img/a34.png": 2, "img/a35.png": 3, "img/a36.png": 2, "img/a39.png": 3, "img/a40.png": 2, "img/a41.png": 2, "img/ado-durmiendo.png": 2, "img/ado-juegos.png": 2, "img/ado-menu.png": 3, "img/ado-parado.png": 2, "img/bebe-corre.png": 3, "img/bebe-dep.png": 3, "img/bebe-neo-menu.png": 3, "img/neo-bebe9.png": 3, "img/neo-nino.png": 3, "img/nino-baile.png": 3, "img/nino-caras.png": 3, "img/nino-corre.png": 3, "img/nino-cuerda.png": 3, "img/nino-dep.png": 3, "img/nino-durmiendo.png": 3, "img/nino-juegos.png": 3, "img/nino-mango.png": 3, "img/nino-neo-menu.png": 2, "img/nino-salto.png": 3, "img/ropa-bebe.png": 2, "img/ropa-bebe3.png": 2, "img/ropa-bebe4.png": 2, "img/ropa-bebe5.png": 3, "img/ropa-bebe6.png": 2, "img/ropa-bebe7.png": 3, "img/ropa-bebe8.png": 2, "img/ropa-nino2.png": 3, "img/trajes-nino.png": 3, "img/trajes2.png": 3};
+// v228: personajes re-recortados a 3x desde las láminas de Geison (webp liviano); si el webp falla vuelve al HD anterior
+window.CAPI_HDPATH = {"img/ropa-bebe5.png": "img/hd3/ropa-bebe5.webp", "img/ropa-bebe7.png": "img/hd3/ropa-bebe7.webp", "img/ropa-nino2.png": "img/hd3/ropa-nino2.webp", "img/trajes2.png": "img/hd3/trajes2.webp", "img/trajes-nino.png": "img/hd3/trajes-nino.webp", "img/nino-salto.png": "img/hd3/nino-salto.webp", "img/nino-mango.png": "img/hd3/nino-mango.webp", "img/nino-durmiendo.png": "img/hd3/nino-durmiendo.webp", "img/nino-dep.png": "img/hd3/nino-dep.webp", "img/nino-cuerda.png": "img/hd3/nino-cuerda.webp", "img/nino-corre.png": "img/hd3/nino-corre.webp", "img/nino-caras.png": "img/hd3/nino-caras.webp", "img/neo-nino.png": "img/hd3/neo-nino.webp", "img/bebe-neo-menu.png": "img/hd3/bebe-neo-menu.webp", "img/bebe-dep.png": "img/hd3/bebe-dep.webp", "img/neo-bebe9.png": "img/hd3/neo-bebe9.webp", "img/ado-menu.png": "img/hd3/ado-menu.webp", "img/a39.png": "img/hd3/a39.webp", "img/nino-baile.png": "img/hd3/nino-baile.webp", "img/a33.png": "img/hd3/a33.webp", "img/a31.png": "img/hd3/a31.webp", "img/a32.png": "img/hd3/a32.webp", "img/a30.png": "img/hd3/a30.webp", "img/a29.png": "img/hd3/a29.webp", "img/a28.png": "img/hd3/a28.webp", "img/a14.png": "img/hd3/a14.webp", "img/a26.png": "img/hd3/a26.webp", "img/a13.png": "img/hd3/a13.webp", "img/nino-juegos.png": "img/hd3/nino-juegos.png", "img/a16.png": "img/hd3/a16.webp", "img/ropa-bebe.png": "img/hd3/ropa-bebe.webp"}; window.CAPI_HDOLD = {"img/ropa-bebe5.png": 2, "img/ropa-bebe7.png": 2, "img/ropa-nino2.png": 2, "img/trajes2.png": 2, "img/trajes-nino.png": 2, "img/nino-salto.png": 2, "img/nino-mango.png": 2, "img/nino-durmiendo.png": 2, "img/nino-dep.png": 2, "img/nino-cuerda.png": 2, "img/nino-corre.png": 2, "img/nino-caras.png": 2, "img/neo-nino.png": 2, "img/bebe-neo-menu.png": 2, "img/bebe-dep.png": 2, "img/neo-bebe9.png": 2, "img/ado-menu.png": 2, "img/a39.png": 2, "img/nino-baile.png": 2, "img/a33.png": 2, "img/a31.png": 2, "img/a32.png": 2, "img/a30.png": 2, "img/a29.png": 2, "img/a28.png": 2, "img/a14.png": 2, "img/a26.png": 2, "img/a13.png": 2, "img/nino-juegos.png": 2, "img/a16.png": 2, "img/ropa-bebe.png": 2};
 // ---- HD: todos los lienzos dibujan al doble de resolución (el juego sigue pensando en 400x240) ----
 (function () {
-  var K = window.CAPI_HDK = 2;
   // v225: el lienzo principal (#game) dibuja a 3x en pantallas grandes (más nitidez a pantalla completa); los demás siguen a 2x
   var kgSave = null; try { kgSave = localStorage.getItem('capi-kg'); } catch (e) {}
   var KG = window.CAPI_HDKG = kgSave === '2' ? 2 : (Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 1300) ? 3 : 2;
+  // v228: todos los lienzos (también los cuadros de los personajes) a la misma escala que el juego: sin re-escalado disparejo
+  var K = window.CAPI_HDK = KG;
   var HDIMG = window.CAPI_HDIMG || {};   // 'img/x.png' -> escala del archivo HD en img/hd/
   var ST = new WeakMap(), HK = new WeakMap(); function st(c) { var o = ST.get(c); if (!o) { o = {}; ST.set(c, o); } return o; }
   var CP = HTMLCanvasElement.prototype, XP = CanvasRenderingContext2D.prototype, IP = HTMLImageElement.prototype;
   var dW = Object.getOwnPropertyDescriptor(CP, 'width'), dH = Object.getOwnPropertyDescriptor(CP, 'height');
   function lw(c) { var o = st(c); if (o.w === undefined) { o.k = c.id === 'game' ? KG : K; o.w = dW.get.call(c); o.h = dH.get.call(c); dW.set.call(c, o.w * o.k); dH.set.call(c, o.h * o.k); } return o; }
   // si el celular no alcanza a mover el lienzo a 3x con fluidez, vuelve a 2x (y lo recuerda)
-  window.CAPI_bajarK = function (c) { var o = lw(c); if (o.k === K) return; o.k = KG = window.CAPI_HDKG = K; dW.set.call(c, o.w * K); dH.set.call(c, o.h * K); reT(c); try { localStorage.setItem('capi-kg', '2'); } catch (e) {} };
+  window.CAPI_bajarK = function (c) { var o = lw(c); if (o.k === 2) return; o.k = KG = window.CAPI_HDKG = 2; dW.set.call(c, o.w * 2); dH.set.call(c, o.h * 2); reT(c); try { localStorage.setItem('capi-kg', '2'); } catch (e) {} };
   function ck(x) { var c = x && x.canvas; return (c && c instanceof HTMLCanvasElement && st(c).k) || K; }
   function reT(c) { var x = st(c).x; if (x) { x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; } }
   Object.defineProperty(CP, 'width', { configurable: true, get: function () { return lw(this).w; }, set: function (v) { var o = lw(this); o.w = Math.max(0, Math.floor(v)) || 0; dW.set.call(this, o.w * o.k); reT(this); } });
@@ -40,15 +43,27 @@ window.CAPI_HDIMG = {"img/a01.png": 2, "img/a07.png": 2, "img/a13.png": 2, "img/
   Object.defineProperty(IP, 'naturalWidth', { configurable: true, get: function () { return Math.round(dNW.get.call(this) / ik(this)); } });
   Object.defineProperty(IP, 'naturalHeight', { configurable: true, get: function () { return Math.round(dNH.get.call(this) / ik(this)); } });
   Object.defineProperty(IP, 'src', { configurable: true, get: function () { return dSrc.get.call(this); }, set: function (v) {
-    var s = String(v), k = HDIMG[s.split('?')[0]]; if (k && !window.CAPI_SINHD) { HK.set(this, k); s = s.replace(/^img\//, 'img/hd/'); } else HK.delete(this);
+    var s = String(v), b0 = s.split('?')[0], k = HDIMG[b0], P = window.CAPI_HDPATH || {}, im = this;
+    if (k && !window.CAPI_SINHD) {
+      HK.set(this, k);
+      if (P[b0]) { s = P[b0]; this.addEventListener('error', function fb() { im.removeEventListener('error', fb); var ok = (window.CAPI_HDOLD || {})[b0]; if (ok) { HK.set(im, ok); dSrc.set.call(im, b0.replace(/^img\//, 'img/hd/')); } else { HK.delete(im); dSrc.set.call(im, b0); } }); }
+      else s = s.replace(/^img\//, 'img/hd/');
+    } else HK.delete(this);
     dSrc.set.call(this, s); } });
   function sk(s) { return s instanceof HTMLCanvasElement ? (lw(s).k || K) : HK.get(s) || 1; }
   var dI = XP.drawImage;
   XP.drawImage = function (s, a, b, c, d, e, f, g, h) {
-    var n = arguments.length, k = sk(s);
-    if (n === 3) return dI.call(this, s, a, b, s.width, s.height);
-    if (n === 5 || k === 1) return n === 5 ? dI.call(this, s, a, b, c, d) : dI.call(this, s, a, b, c, d, e, f, g, h);
-    return dI.call(this, s, a * k, b * k, c * k, d * k, e, f, g, h);
+    var n = arguments.length, k = sk(s), sm = null;
+    // v228: los dibujos HD (y los lienzos que los llevan) se re-escalan suave, sin dientes de sierra
+    if (!window.CAPI_DURO && (HK.get(s) > 1 || (s instanceof HTMLCanvasElement && ST.has(s) && ST.get(s).hd))) {
+      var cv = this.canvas; if (cv && cv.id !== 'game') st(cv).hd = true;
+      sm = this.imageSmoothingEnabled; this.imageSmoothingEnabled = true; this.imageSmoothingQuality = 'high';
+    }
+    try {
+      if (n === 3) return dI.call(this, s, a, b, s.width, s.height);
+      if (n === 5 || k === 1) return n === 5 ? dI.call(this, s, a, b, c, d) : dI.call(this, s, a, b, c, d, e, f, g, h);
+      return dI.call(this, s, a * k, b * k, c * k, d * k, e, f, g, h);
+    } finally { if (sm !== null) this.imageSmoothingEnabled = sm; }
   };
   // leer y escribir pixeles: el juego trabaja en su tamaño normal (se toma 1 de cada K pixeles)
   var gI = XP.getImageData, pI = XP.putImageData;
@@ -133,7 +148,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .coins em { flex-basis: 100%; text-align: right; font: 700 max(7px, 1.5cqw)/1.2 var(--display); font-style: normal; color: var(--ink); background: rgba(255,246,230,.88); border-radius: 99px; padding: .3cqw 1cqw; }
   .recBox { position: absolute; inset: 4% 5%; z-index: 7; background: #fff6e6; border: max(2px, .5cqw) solid var(--ink); border-radius: 2cqw; box-shadow: 0 .6cqw 0 var(--ink); display: flex; flex-direction: column; }
   .recBox[hidden] { display: none; }
-  .recList { flex: 1; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw 2.4cqw; padding: 1.6cqw 3cqw; align-content: start; }
+  .recList { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8cqw 1.6cqw; padding: 1.6cqw 3cqw; align-content: start; }
   .recList div { display: flex; justify-content: space-between; align-items: center; background: #fff; border: max(1.5px, .3cqw) solid var(--ink); border-radius: 1.2cqw; padding: 1cqw 1.6cqw; font: 700 max(10px, 2.2cqw)/1.1 var(--display); color: var(--ink); }
   .recList div.nuevo { background: #ffe2dc; color: #c0392b; } .recList div.bloq { opacity: .5; }
   .recList b { color: #2b7c76; } .recList div.nuevo b { color: #c0392b; }
@@ -195,6 +210,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .fishBtns { position: absolute; right: 3%; bottom: 4%; }   /* v191: abajo a la derecha */
   .jumpBtns { position: absolute; right: 3%; bottom: 3%; }
   .fishBtns button, .jumpBtns button { font: 700 max(11px, 3.2cqw)/1 var(--display); color: #fff; text-shadow: 0 1px 0 var(--ink); background: #3d9be0; border: max(2px, .45cqw) solid var(--ink); border-radius: 99px; height: 10cqw; min-height: 34px; padding: 0 5cqw; cursor: pointer; box-shadow: 0 .45cqw 0 var(--ink); white-space: nowrap; touch-action: manipulation; }
+  #jumpBtn, #flyBtn, #balL, #balR, #climbL, #climbR, #fishPull, #rhyBtns button, #eatBtns button, #digBtns button { touch-action: none; }
   #jumpBtn { background: #e08a3a; user-select: none; -webkit-user-select: none; }
   .fishBtns button:active, .jumpBtns button:active { transform: translateY(.3cqw); box-shadow: 0 .15cqw 0 var(--ink); }
   .climbBtns button { position: absolute; bottom: 4%; pointer-events: auto; touch-action: manipulation; font: 700 max(10px, 2.8cqw)/1 var(--display); color: #fff; text-shadow: 0 1px 0 var(--ink); border: max(2px, .45cqw) solid var(--ink); border-radius: 99px; height: 9cqw; min-height: 32px; padding: 0 3cqw; white-space: nowrap; cursor: pointer; box-shadow: 0 .45cqw 0 var(--ink); background: #c47a3a; }
@@ -229,7 +245,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .menuBtns #back { background: #fff; font-size: max(7.5px, 1.6cqw); padding: .5cqw 1.2cqw; }
   .screen { container-type: inline-size; position: relative; border: 4px solid #1b1530; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; touch-action: manipulation; }
   canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-  #game { width: 100%; height: auto; } /* v205 (Geison 2/12): sin filtros de color, los dibujos con sus colores originales */
+  #game { width: 100%; height: auto; image-rendering: auto; } /* v205 (Geison 2/12): sin filtros de color, los dibujos con sus colores originales */
   /* v204: desafíos de los amigos */
   .retoBox { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 8; width: 84%; box-sizing: border-box; display: flex; gap: 2.4cqw; align-items: center; background: #fff6e6; border: max(2px, .5cqw) solid var(--ink); border-radius: 2cqw; box-shadow: 0 .8cqw 0 var(--ink), 0 0 0 100vmax rgba(20,10,30,.35); padding: 1.6cqw 2cqw; animation: retoIn .45s cubic-bezier(.3,1.6,.5,1); cursor: default; }
   .retoBox[hidden] { display: none; }
@@ -272,7 +288,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   /* dentro de un minijuego, Volver al menú y Salir van arriba a la izquierda, lejos de los botones del juego */
   .screen.ingame .soundBtn { top: 2.5%; bottom: auto; }
   .screen.ingame .menuBtns { left: 1.5%; right: auto; top: 2.5%; bottom: auto; margin-left: max(26px, 6.5cqw); }
-  .screen.ingame .menuBtns #back { font: max(9px, 2cqw)/1 sans-serif; padding: .5cqw .9cqw; background: #fff3d6; }
+  .screen.ingame .menuBtns #back { font: max(9px, 2cqw)/1 sans-serif; padding: .5cqw .9cqw; background: #fff3d6; min-width: 46px; min-height: 36px; }
   .screen.ingame .exitFull { left: 1.5%; top: 2.5%; bottom: auto; margin-left: max(52px, 13cqw); font: 700 max(9px, 2cqw)/1 var(--display); padding: .5cqw 1cqw; }
   /* el marcador empieza después de los íconos y, si no cabe, baja a una segunda fila */
   .screen.ingame .hud { left: max(56px, 14cqw); flex-wrap: wrap; row-gap: max(2px, .5cqw); }
@@ -1354,14 +1370,22 @@ function update(dt) {
 }
 
 function px(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+// v228 (fluidez): capas fijas hechas de miles de cuadritos se dibujan una vez en un lienzo y después se copian enteras
+// copia de la parte de arriba del lienzo (una vez por cuadro) para efectos de ondulación
+function snapTop(h) { const S = snapTop.c || (snapTop.c = document.createElement('canvas')); if (S.width !== W) S.width = W; if (S.height !== h) S.height = h; const x = S.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, h); x.drawImage(cv, 0, 0, W, h, 0, 0, W, h); return S; }
+function capaFija(key, w, h, draw) {
+  const C = capaFija.m || (capaFija.m = {});
+  if (!C[key]) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw((X, Y, Ww, Hh, col) => { x.fillStyle = col; x.fillRect(Math.round(X), Math.round(Y), Ww, Hh); }); C[key] = c; }
+  return C[key];
+}
 const wrap = (v, m) => ((v % m) + m) % m;
 
 function sky() {
   const bands = ['#5fb6ea', '#6fc0ee', '#82cbf1', '#97d6f4', '#aee0f6', '#c4e9f8'];
-  bands.forEach((c, i) => {
-    px(0, i * 9, W, 9, c);
-    if (i) for (let x = (i & 1); x < W; x += 2) px(x, i * 9, 1, 1, bands[i - 1]);
-  });
+  g.drawImage(capaFija('cielo', W, 54, p => bands.forEach((c, i) => {
+    p(0, i * 9, W, 9, c);
+    if (i) for (let x = (i & 1); x < W; x += 2) p(x, i * 9, 1, 1, bands[i - 1]);
+  })), 0, 0);
   for (const [cx, cy, s] of [[40, 8, 1], [170, 16, .8], [300, 6, 1.1], [380, 20, .7]]) {
     const x = wrap(cx - cam * .06, W + 80) - 50;
     px(x, cy + 4, 34 * s, 6, '#ffffff'); px(x + 6, cy, 16 * s, 4, '#ffffff'); px(x + 18 * s, cy + 1, 10 * s, 3, '#ffffff');
@@ -1385,9 +1409,16 @@ function peaks() {
     const sn = Math.max(0, h - 34); if (sn) { px(x, y, 1, sn, '#f4f8ff'); px(x, y + sn, 1, 1, '#c9d6ea'); }
   }
 }
+// v228 (fluidez): cada animalito del público se dibuja una vez y después se copia (antes eran ~25 cuadritos por animalito y por cuadro)
 function critter(x, y, k, c, s, cheer) {
+  const X = s === 1 ? Math.round(x) : x;
+  if (X !== Math.round(X) || y !== Math.round(y)) return critter0(x, y, k, c, s, cheer, px);
+  const ox = Math.ceil(2 * s), oy = Math.ceil(6 * s), key = 'crit' + k + c + s + (cheer || 0);
+  g.drawImage(capaFija(key, Math.ceil(13 * s) + 4, Math.ceil(16 * s) + 4, p => critter0(ox, oy, k, c, s, cheer, p)), X - ox, y - oy);
+}
+function critter0(x, y, k, c, s, cheer, P) {
   // animalito del público: 0 capibara/oso, 1 gato/zorro, 2 conejo, 3 pollito; s = tamaño del pixel
-  const r = (a, b, w, h, col) => px(Math.round(x + a * s), Math.round(y + b * s), Math.round(w * s), Math.round(h * s), col);
+  const r = (a, b, w, h, col) => P(Math.round(x + a * s), Math.round(y + b * s), Math.round(w * s), Math.round(h * s), col);
   if (k === 1) { r(0, -2, 3, 3, OUT); r(5, -2, 3, 3, OUT); r(1, -1, 1, 2, c); r(6, -1, 1, 2, c); }
   if (k === 2) { r(1, -5, 3, 6, OUT); r(4, -5, 3, 6, OUT); r(2, -4, 1, 4, c); r(5, -4, 1, 4, c); r(2, -3, 1, 2, '#ffb6c8'); r(5, -3, 1, 2, '#ffb6c8'); }
   if (k === 0) { r(0, -1, 3, 3, OUT); r(5, -1, 3, 3, OUT); r(1, 0, 1, 1, c); r(6, 0, 1, 1, c); }
@@ -1550,7 +1581,10 @@ function bushes() {
   }
 }
 const FONT = { M:'1000111011101011000110001', E:'1111110000111101000011111', T:'1111100100001000010000100', A:'0111010001111111000110001', C:'0111110000100001000001111', I:'1111100100001000010011111', L:'1000010000100001000011111', N:'1000111001101011001110001', P:'1111010001111101000010000', U:'1000110001100011000101110', G:'0111110000100111000101111', O:'0111010001100011000101110', ' ':'0000000000000000000000000' };
-function text(s, x, y, c) { g.fillStyle = c; [...s].forEach((ch, i) => { const m = FONT[ch] || FONT[' ']; for (let k = 0; k < 25; k++) if (m[k] === '1') g.fillRect(Math.round(x) + i * 6 + (k % 5), y + Math.floor(k / 5), 1, 1); }); }
+function text(s, x, y, c) {
+  if (y === Math.round(y)) { g.drawImage(capaFija('txt' + s + c, s.length * 6, 5, p => [...s].forEach((ch, i) => { const m = FONT[ch] || FONT[' ']; for (let k = 0; k < 25; k++) if (m[k] === '1') p(i * 6 + (k % 5), Math.floor(k / 5), 1, 1, c); })), Math.round(x), y); return; }
+  g.fillStyle = c; [...s].forEach((ch, i) => { const m = FONT[ch] || FONT[' ']; for (let k = 0; k < 25; k++) if (m[k] === '1') g.fillRect(Math.round(x) + i * 6 + (k % 5), y + Math.floor(k / 5), 1, 1); });
+}
 
 // Menú del gimnasio: aquí, antes de entrar, Luna pide la ropa deportiva y Capi se cambia
 // fondo del menú: el gimnasio de los amigos (dibujo de Geison: siluetas en la pared con luz de neón, pesas y estante de pesas rusas)
@@ -1888,6 +1922,17 @@ function runFlash() { if (RFX.fl.length < 14) RFX.fl.push({ x: 6 + Math.random()
 // picos nevados con cara iluminada (derecha, el sol) y cara en sombra, y bruma abajo
 function runPeaks() {
   const hf = wx => 30 + Math.sin(wx * .017) * 14 + Math.sin(wx * .043 + 1) * 6;
+  const PW = 2400, o = Math.round(cam * .06);
+  if (o >= 0 && o + W <= PW) {
+    g.drawImage(capaFija('picos', PW, 58, p => { for (let wx = 0; wx < PW; wx++) {
+      const h = hf(wx), y = Math.round(58 - h), lit = hf(wx + 1) < h;
+      p(wx, y, 1, 58 - y, lit ? '#a9b8d2' : '#8091b0');
+      if ((wx + Math.floor(wx * .3)) % 7 === 0) p(wx, y + 6, 1, 3, lit ? '#97a7c4' : '#7383a3');
+      const sn = Math.max(0, h - 32 + Math.sin(wx * .31) * 2); if (sn > 1) { p(wx, y, 1, sn, lit ? '#f7faff' : '#d6e1f2'); p(wx, y + sn, 1, 1, '#c3d0e6'); if ((wx & 1) && sn > 3) p(wx, y + sn + 1, 1, 1, lit ? '#e4ecf8' : '#b8c6de'); }
+      p(wx, y, 1, 1, lit ? '#ffffff' : '#c9d6ea'); } }), o, 0, W, 58, 0, 0, W, 58);
+    g.drawImage(capaFija('bruma', W, 12, p => { for (let y = 46; y < 58; y++) { const a = (y - 46) / 12; for (let x = (y & 1); x < W; x += 2) if (RB[(y & 3) * 4 + (x & 3)] / 16 < a * .8) p(x, y - 46, 1, 1, '#c9e6f6'); } }), 0, 46);
+    return;
+  }
   for (let x = 0; x < W; x++) {
     const wx = x + cam * .06, h = hf(wx), y = Math.round(58 - h), lit = hf(wx + 1) < h;
     px(x, y, 1, 58 - y, lit ? '#a9b8d2' : '#8091b0');
@@ -1930,7 +1975,7 @@ function runStands() {
     }
   }
   // sombra del techo sobre la fila de arriba (tramado)
-  for (let y = 55; y < 63; y++) { const a = 1 - (y - 55) / 8; for (let x = ((y & 1) ? 1 : 0); x < W; x += 2) if (RB[(y & 3) * 4 + (x & 3)] / 16 < a * .7) px(x, y, 1, 1, 'rgba(30,18,60,.55)'); }
+  g.drawImage(capaFija('techo', W, 8, p => { for (let y = 55; y < 63; y++) { const a = 1 - (y - 55) / 8; for (let x = ((y & 1) ? 1 : 0); x < W; x += 2) if (RB[(y & 3) * 4 + (x & 3)] / 16 < a * .7) p(x, y - 55, 1, 1, 'rgba(30,18,60,.55)'); } }), 0, 55);
   // flashes
   g.globalCompositeOperation = 'lighter';
   for (const f of RFX ? RFX.fl : []) { const s = f.life > .08 ? 3 : 2; px(f.x - s, f.y, s * 2 + 1, 1, '#fffbe0'); px(f.x, f.y - s, 1, s * 2 + 1, '#fffbe0'); px(f.x - 1, f.y - 1, 3, 3, '#ffffff'); g.globalAlpha = .35; g.drawImage(RBLOOM, f.x - 8, f.y - 8, 16, 16); g.globalAlpha = 1; }
@@ -2111,7 +2156,7 @@ function runScene() {
     label(l);
   }
   // sombra tramada del público de adelante sobre el pasto
-  for (let y = 222; y < H; y++) { const a = (y - 222) / 18; for (let x = (y & 1); x < W; x += 2) if (RB[(y & 3) * 4 + (x & 3)] / 16 < a * .55) px(x, y, 1, 1, '#3f8530'); }
+  g.drawImage(capaFija('pastoSombra', W, H - 222, p => { for (let y = 222; y < H; y++) { const a = (y - 222) / 18; for (let x = (y & 1); x < W; x += 2) if (RB[(y & 3) * 4 + (x & 3)] / 16 < a * .55) p(x, y - 222, 1, 1, '#3f8530'); } }), 0, 222);
   bushes();
   for (const p of RFX.p) if (p.k === 'c') runPartDraw(p);
   g.restore();
@@ -2354,7 +2399,7 @@ function swimResults() {
   $('rtime').textContent = lost ? Math.floor(C.dist / PXM) + ' m' : fmt(C.fin);
   $('rcleanL').textContent = 'Troncos buceados'; $('rclean').textContent = C.clean + ' de ' + s.n + (C.knocks ? ' (chocaste ' + C.knocks + ')' : '');
   $('rlunaL').textContent = 'Roco llegó en'; $('rluna').textContent = Ro.fin === null ? 'todavía nada' : fmt(Ro.fin);
-  $('rcoins').textContent = '+' + coins; addCoins(coins, first);
+  const solo = !!(swim && swim.auto); if (solo) $('rtitle').textContent = '¡Ahora te toca a ti! Toca para jugar'; $('rcoins').textContent = '+' + (solo ? 0 : coins); addCoins(solo ? 0 : coins, first && !solo);
   $('results').hidden = false; $('back').hidden = true;
 }
 // ---------- escena del río ----------
@@ -2613,14 +2658,14 @@ function swimmer(l) {
     const fr = DV ? (l.diving ? (l.depth > .75 ? DV.deep : DV.down[Math.floor(t * 4) & 1]) : DV.up) : P[Math.floor(st) % P.length];
     const dip = Math.sin(Math.min(1, l.depth) * Math.PI), ang = DV ? 0 : (l.diving ? .32 : -.26) * dip + Math.sin(st * Math.PI / 4) * .04;
     const sb = Math.sin(st * Math.PI / 2) * 1.2, pad = 12, tc = swimmer.pc || (swimmer.pc = document.createElement('canvas'));
-    tc.width = fr.width + pad * 2; tc.height = fr.height + pad * 2; const x = tc.getContext('2d'); x.imageSmoothingEnabled = false;
+    if (tc.width !== fr.width + pad * 2 || tc.height !== fr.height + pad * 2) { tc.width = fr.width + pad * 2; tc.height = fr.height + pad * 2; } const x = tc.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, tc.width, tc.height); x.imageSmoothingEnabled = false;
     x.translate(pad + fr.ox, pad + fr.neck); x.rotate(ang); x.drawImage(fr, -fr.ox, -fr.neck);
     tc.bebe = true; tc.pad = true;
-    const dx = Math.round(l.x - fr.ox - pad), dy = Math.round(l.surf - fr.neck - pad + 3 + l.depth * (fr.neck - fr.top + 1) + bob * .6 + sb);
+    const dx = Math.round(l.x - fr.ox - pad), dy = Math.min(H - tc.height + pad + 2, Math.round(l.surf - fr.neck - pad + 3 + l.depth * (fr.neck - fr.top + 1) + bob * .6 + sb));
     g.drawImage(tc, dx, dy); l.drawn = [tc, dx, dy];
   } else if (l.who === 'capi') {
     const i = l.lost !== false ? 0 : Math.floor(l.phase * 2) % 8, fr = FR.swimU && l.depth > .5 ? FR.swimU[Math.floor(l.phase * 1.5) % FR.swimU.length] : FR.swimDive && l.depth > .18 ? FR.swimDive : FR.swimC[i];
-    const dx = Math.round(l.x - fr.ox), dy = Math.round(l.surf - fr.neck + 5 + l.depth * (fr.neck + 6) + bob);
+    const dx = Math.round(l.x - fr.ox), dy = Math.min(H - fr.height + 2, Math.round(l.surf - fr.neck + 5 + l.depth * (fr.neck + 6) + bob));
     g.drawImage(fr, dx, dy); l.drawn = [fr, dx, dy];
     if (l.depth < .35 && !fr.bebe) crawlArm(dx + fr.width - 58, dy + Math.round(fr.neck * .45), l.lost !== false ? .8 : l.phase / 4);
   } else if (ROCO2.ok) {
@@ -2868,7 +2913,7 @@ function tugResults() {
   $('rtimeL').textContent = 'Tiempo'; $('rtime').textContent = fmt(s.end - INTRO);
   $('rcleanL').textContent = 'Jalones buenos'; $('rclean').textContent = s.goods + ' de ' + s.n;
   $('rlunaL').textContent = 'Resbalones'; $('rluna').textContent = String(s.errors);
-  $('rcoins').textContent = '+' + coins; addCoins(coins, o === 'win');
+  const solo = !!(tug && tug.auto); if (solo) $('rtitle').textContent = '¡Ahora te toca a ti! Toca para jugar'; $('rcoins').textContent = '+' + (solo ? 0 : coins); addCoins(solo ? 0 : coins, o === 'win' && !solo);
   $('results').hidden = false; $('back').hidden = true;
 }
 // ---------- escena: cancha de pasto con público y un charco de lodo en el medio ----------
@@ -3677,6 +3722,7 @@ function rhyReset() {
   rhy = { t: 0, seq, len: c.len, beat: c.beat * (OUTFIT.gordo ? 1.06 : 1), round: 0, phase: 'wait', pt: 0, step: 0, input: 0, errors: 0, steps: 0,
     pepaP: 'n', pepaT: 0, capiP: 'n', capiT: 0, wrong: 0, end: null, outcome: null, results: false, notes: [], capiL: flipX(FR.idle.capi) };
   $('results').hidden = true; $('rhyBtns').hidden = false;
+  SND.bpm = Math.round(60 / rhy.beat);   // v228: la canción sigue el paso de Pepa
 }
 const roundLen = () => rhy.len + rhy.round;
 function rhyPress(dir) {
@@ -4105,7 +4151,7 @@ function updateClimb(dt) {
     const want = Math.max(0, Math.min(s.n, C.n + goal));
     s.kikeF -= dt;
     const kWait = s.kcoco && !s.kcoco.done && (s.t - s.kcoco.t0) / COCO_T > .45;
-    if (K.n < want && s.kikeF <= 0 && !kWait && (s.end === null || s.outcome !== 'tie' || K.n < C.n)) { K.n++; K.f = (K.f + 2) % 4; s.kikeF = .2; }
+    if (K.n < want && s.kikeF <= 0 && !kWait && (s.end === null || s.outcome !== 'tie' || K.n < C.n)) { K.n++; K.f = (K.f + 2) % 4; s.kikeF = (want - K.n > 3 || s.end !== null) ? .07 : .2; }
   }
   if (s.end !== null && !s.results && s.t - s.end > 2) climbResults();
   $('hm').textContent = 'Altura ' + C.n + '/' + s.n;
@@ -4518,6 +4564,7 @@ function fishPull() {
 function fishEnd() {
   const s = fish; s.end = s.t; $('fishBtns').hidden = true;
   s.outcome = s.errors >= 3 ? 'lost' : s.errors === 0 ? 'win' : s.errors === 1 ? 'tie' : 'second';
+  try { const L = s.lanes[0], C = s.lanes[1]; if (L && C && typeof L.n === 'number') { if (s.outcome === 'tie') L.n = C.n; else if (s.outcome === 'second') L.n = Math.max(L.n, Math.min(s.n, C.n + 1)); else if (s.outcome === 'win') L.n = Math.min(L.n, Math.max(0, C.n - 1)); } } catch (e) {}
   SND.music(false); SND.whistle();
 }
 function updateFish(dt) {
@@ -5114,7 +5161,7 @@ function drawJump() {
   if (rk) {
     rikiTile(RIKIBG.top, cx * .5, 0);
     // calor que hace temblar el horizonte
-    for (let y = 30; y < 54; y += 2) { const o = Math.round(Math.sin(t * 2.4 + y * .9) * ((y - 30) / 24) * 1.2); if (o) g.drawImage(g.canvas, 0, y, W, 2, o, y, W, 2); }
+    { const sn = snapTop(54); for (let y = 30; y < 54; y += 2) { const o = Math.round(Math.sin(t * 2.4 + y * .9) * ((y - 30) / 24) * 1.2); if (o) g.drawImage(sn, 0, y, W, 2, o, y, W, 2); } }
     rikiTile(RIKIBG.arena, cx, JG[0] + 54);
     px(0, JG[0] + 84, W, 2, '#a87a4a'); px(0, JG[0] + 84, W, 1, '#c89a64');   // arena mojada antes del segundo río
   }
@@ -5957,7 +6004,8 @@ $('balL').onpointerdown = e => { e.preventDefault(); e.stopPropagation(); balPre
 $('balR').onpointerdown = e => { e.preventDefault(); e.stopPropagation(); balPress(1); };
 $('flyBtn').onpointerdown = e => { e.preventDefault(); e.stopPropagation(); flyTap(); };
 $('jumpBtn').onpointerdown = e => { e.preventDefault(); jumpHold(true); };
-for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => jumpHold(false));
+window.addEventListener('pointerup', () => jumpHold(false));
+window.addEventListener('pointercancel', e => { if (e.pointerType === 'mouse') jumpHold(false); });
 document.addEventListener('keyup', e => { if (MODE === 'jump' && e.key === ' ') { e.preventDefault(); jumpHold(false); } });
 $('fishPull').onpointerdown = e => { e.preventDefault(); fishPull(); };
 $('climbL').onpointerdown = e => { e.preventDefault(); climbPress('l'); };
@@ -5990,12 +6038,24 @@ $('dress').onclick = () => { SND.init();
   setTimeout(() => { gorroFuera(true); dressed = true; bubble(['capi', GAME === 'eat' ? '¡Listo! ¡A comer!' : GAME === 'swim' ? '¡Listo! ¡A nadar!' : GAME === 'tug' ? '¡Listo! ¡A tirar!' : GAME === 'dig' ? '¡Listo! ¡A cavar!' : GAME === 'rhy' ? '¡Listo! ¡A bailar!' : GAME === 'climb' ? '¡Listo! ¡A trepar!' : GAME === 'fish' ? '¡Listo! ¡A pescar!' : GAME === 'jump' ? '¡Listo! ¡A saltar!' : GAME === 'bal' ? '¡Listo! ¡Con calma!' : GAME === 'fly' ? '¡Listo! ¡A volar!' : GAME === 'hide' ? '¡Listo! ¡A buscar!' : '¡Listo! ¡A correr!']); $('dress').hidden = true; $('go').hidden = false; }, 220);
 };
 function startGame() {
+  if (window.CAPI_HDKG === 3) { fpsCheck.done = false; fpsCheck.s = 0; fpsCheck.t0 = 0; fpsCheck.n = 0; }
   needAdd('energia', -4); needAdd('hambre', GAME === 'eat' ? 25 : -3); needAdd('alegria', 12); needAdd('limpieza', GAME === 'swim' || GAME === 'fish' ? 6 : -2); $('homeGo').hidden = true;
   SND.init(); SND.music(true, GAME); bubble(null); $('hv').hidden = GAME === 'tug'; $('go').hidden = true; $('pick').hidden = true; $('back').hidden = false; $('hud').hidden = false;
   if (GAME === 'eat') { MODE = 'eat'; eatStart(); } else if (GAME === 'swim') { MODE = 'swim'; swimReset(); } else if (GAME === 'tug') { MODE = 'tug'; tugReset(); } else if (GAME === 'dig') { MODE = 'dig'; digReset(); } else if (GAME === 'rhy') { MODE = 'rhy'; rhyReset(); } else if (GAME === 'climb') { MODE = 'climb'; climbReset(); } else if (GAME === 'fish') { MODE = 'fish'; fishReset(); } else if (GAME === 'jump') { MODE = 'jump'; jumpReset(); } else if (GAME === 'bal') { MODE = 'bal'; balReset(); } else if (GAME === 'fly') { MODE = 'fly'; flyReset(); } else if (GAME === 'hide') { MODE = 'hide'; hideReset(); } else { MODE = 'race'; resetRace(); }
 }
 $('go').onclick = startGame;
 RFACE.observe($('results'), { attributes: true, attributeFilter: ['hidden'] });
+function finPendiente() {
+  // v228: si la partida ya terminó y el resultado está por salir, se muestra ahora
+  if (MODE === 'eat' && eat && eat.over && !results) { eatResults(); return true; }
+  if (MODE === 'race' && !results && lanes[1] && (lanes[1].fin !== null || lanes[1].lost !== false)) { showResults(lanes[1], lanes[0]); return true; }
+  if (MODE === 'swim' && swim && !swim.results && swim.lanes && (swim.lanes[1].fin !== null || swim.lanes[1].lost !== false)) { swimResults(); return true; }
+  if (MODE === 'tug' && tug && tug.end !== null && tug.end !== undefined && !tug.results) { tugResults(); return true; }
+  const L = { dig: [dig, digResults], rhy: [rhy, rhyResults], climb: [climb, climbResults], fish: [fish, fishResults], jump: [jump, jumpResults], bal: [bal, balResults], fly: [fly, flyResults], hide: [hide, hideResults] }[MODE];
+  if (L && L[0] && L[0].end !== null && L[0].end !== undefined && !L[0].results) { L[1](); return true; }
+  return false;
+}
+$('back').addEventListener('click', e => { try { if (finPendiente()) e.stopImmediatePropagation(); } catch (er) {} }, true);
 $('back').onclick = $('rmenu').onclick = () => { SND.music(false); $('results').hidden = true; $('hud').hidden = true; eat = null; swim = null; tug = null; dig = null; rhy = null; climb = null; fish = null; jump = null; bal = null; fly = null; hide = null; $('digBtns').hidden = $('rhyBtns').hidden = $('climbBtns').hidden = $('fishBtns').hidden = $('jumpBtns').hidden = $('balBtns').hidden = $('flyBtns').hidden = true; toMenu(); };
 $('again').onclick = startGame;
 const fmt = x => x.toFixed(1).replace('.', ',') + ' s';
@@ -6024,7 +6084,7 @@ function showResults(c, l) {
   $('rtime').textContent = lost ? Math.floor(c.dist / PXM) + ' m' : fmt(c.fin);
   $('rclean').textContent = c.clean + ' de ' + HURDLES_M.length + (c.knocks ? ' (chocaste ' + c.knocks + ')' : '') + (l.knocks ? ' · Luna tropezó' : '');
   $('rluna').textContent = l.fin === null ? 'todavía corre' : fmt(l.fin);
-  $('rcoins').textContent = '+' + coins; addCoins(coins, first);
+  const solo = demoAuto; if (solo) $('rtitle').textContent = '¡Ahora te toca a ti! Toca para jugar'; $('rcoins').textContent = '+' + (solo ? 0 : coins); addCoins(solo ? 0 : coins, first && !solo);
   $('results').hidden = false; $('back').hidden = true;
 }
 // todas las etapas, normal arriba y gordito abajo, corriendo
@@ -6618,7 +6678,7 @@ function drawBal() {
   const G = BALX.gust, wd = Math.sign(G) || 1, ga = Math.abs(G);
   // copas de los árboles que se mecen con la brisa (más fuerte con el viento): franjas del propio dibujo corridas
   { const yb = Math.floor(BVP[1] + (38 - BVP[1]) * Z);
-    if (yb > 4) for (let y = 0; y < yb; y++) { const w = 1 - y / yb, o = Math.round((Math.sin(t * 1.3 - y * .05) * 1.2 + G * (2.6 + Math.sin(t * 6) * .9)) * w * w); if (o) g.drawImage(cv, 0, y, W, 1, o, y, W, 1); } }
+    if (yb > 4) { const sn = snapTop(yb); for (let y = 0; y < yb; y++) { const w = 1 - y / yb, o = Math.round((Math.sin(t * 1.3 - y * .05) * 1.2 + G * (2.6 + Math.sin(t * 6) * .9)) * w * w); if (o) g.drawImage(sn, 0, y, W, 1, o, y, W, 1); } } }
   // pájaros lejos sobre el bosque
   for (let k = 0; k < 3; k++) {
     const sp = 9 + k * 4, x = wrap(t * sp * (k & 1 ? -1 : 1) + k * 150, W + 60) - 30, y = Math.round(10 + k * 7 + Math.sin(t * .8 + k * 2) * 3), f = Math.floor(t * 6 + k * 2) % 3;
@@ -6868,7 +6928,7 @@ function updateFly(dt) {
     s.d += s.c.sp * dt * (s.end === null ? 1 : 1.2);
     if (s.end === null) {
       s.vy = Math.min(80, s.vy + 230 * dt); s.y += s.vy * dt;
-      if (s.y < 28) { s.y = 28; s.vy = 10; } if (s.y > 206) { s.y = 206; s.vy = -40; }
+      { const TOPY = FR.flyW ? 30 : 48; if (s.y < TOPY) { s.y = TOPY; s.vy = 10; } } if (s.y > 206) { s.y = 206; s.vy = -40; }
       for (const r of s.rings) if (!r.done && r.x - s.d <= FLYX) {
         r.done = true; r.ok = Math.abs(s.y - r.y) < s.gap / 2 - 5;
         if (r.ok) { s.passed++; SND.coin ? SND.coin() : SND.jump(); s.pop.push({ x: FLYX + 6, y: r.y - s.gap / 2 - 12, txt: '+1', life: .7 }); for (let k = 0; k < 8; k++) s.fx.push({ x: FLYX + s.d, y: r.y, vx: -60 + Math.random() * 120, vy: -60 - Math.random() * 60, life: .5, c: k & 1 ? '#ffd23f' : '#ffffff' }); }
@@ -7451,9 +7511,9 @@ function updateEat(dt) {
 }
 function betoFinal() { const e = eat; return e.lost ? Math.max(e.eaten + 1, Math.floor(e.betoF)) : Math.max(0, e.eaten + (e.errors === 0 ? -1 : e.errors === 1 ? 0 : 1)); }
 function eatResults() {
-  if (results || MODE !== 'eat') return;
+  if (results || MODE !== 'eat' || !eat || !eat.over) return;
   results = true; SND.music(false); $('eatBtns').hidden = true; $('back').hidden = true; bubble(null);
-  const e = eat, beto = betoFinal(), first = !e.lost && e.errors === 0, tie = !e.lost && e.errors === 1, perfect = !e.lost && e.errors === 0 && e.eaten > 0;
+  const e = eat, beto = betoFinal(), first = !e.lost && e.errors === 0 && e.eaten > 0, tie = !e.lost && (e.errors === 1 || (e.errors === 0 && e.eaten === 0)), perfect = !e.lost && e.errors === 0 && e.eaten > 0;
   const coins = e.eaten * 3 + (first ? 10 : tie ? 5 : 0) + (perfect ? 20 : 0);
   (e.lost ? SND.lose : first ? SND.win : tie ? SND.tie : SND.lose)();
   $('rtitle').textContent = e.lost ? '¡Dolor de panza! Perdiste' : first ? '¡Ganaste! Comiste más que Beto' : tie ? '¡Empate con Beto!' : 'Beto comió más, ¡casi!';
@@ -7876,6 +7936,7 @@ const ROOM_BTNS = {
 // Geison 27/11: sin etapas adulto y musculoso (y sin sala de pesas); decorar las piezas se libera en la última etapa, adolescente
 const esAdulto = () => OUTFIT.stage === 'adolescente';
 function homeRoom(i) {
+  if ($('recBox')) $('recBox').hidden = true;
   if (HOME.sleep && ROOMS[HOME.room].id === 'pieza' && i !== HOME.room) { HOME.sleep = false; }
   const L = ROOMS.length; let k = (i + L) % L;
   HOME.ej = null; HOME.room = k; HOME.scrub = false; HOME.food = []; HOME.shower = 0; HOME.agua = 0; HOME.drops = []; livingOff(); HOME.foam = []; const r = ROOMS[HOME.room];
@@ -8951,6 +9012,7 @@ function retoMarca() {
 }
 // ¿toca ofrecer un reto? solo a veces: después de jugar 2 minijuegos, con 8 min entre ofertas, máximo 3 al día y con suerte
 function retoOfrecer(forzar) {
+  if (!['pick', 'home', 'menu'].includes(MODE)) return;
   if (RETO.activo && Date.now() - RETO.activo.desde > RETO_VIDA) { RETO.activo = null; retoSave(); retoMarca(); }
   if (!forzar) {
     if (RETO.activo || !$('retoBox').hidden || !['pick', 'home'].includes(MODE)) return;
